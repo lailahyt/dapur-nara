@@ -5,14 +5,15 @@
 <section class="bagian" id="paket">
     <div class="container">
 
-        <div class="judul-bagian">
+        <div class="judul-bagian reveal">
             <h2>Pilih Paket Menu</h2>
             <p>Harga per box. Tekan tombol pesan, WhatsApp terbuka dengan pesan yang sudah siap dikirim.</p>
         </div>
 
         <div class="row g-4 justify-content-center">
             @foreach (config('katering.paket') as $paket)
-                <div class="col-12 col-md-6 col-lg-4">
+                {{-- class "reveal" ada di kolom (bukan di kartu) agar tidak bentrok dengan efek hover kartu --}}
+                <div class="col-12 col-md-6 col-lg-4 reveal">
                     {{-- data-kode dipakai di Tahap 2 untuk menghubungkan kartu dengan data paket --}}
                     <article class="kartu-paket" id="{{ $paket['kode'] }}" data-kode="{{ $paket['kode'] }}">
 

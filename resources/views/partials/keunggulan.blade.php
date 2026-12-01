@@ -2,13 +2,13 @@
 <section class="bagian bagian-selang" id="keunggulan">
     <div class="container">
 
-        <div class="judul-bagian">
+        <div class="judul-bagian reveal">
             <h2>Kenapa Pilih {{ config('katering.nama') }}</h2>
         </div>
 
         <div class="row g-4 justify-content-center">
             @foreach (config('katering.keunggulan') as $item)
-                <div class="col-12 col-sm-6 col-lg-3">
+                <div class="col-12 col-sm-6 col-lg-3 reveal">
                     <div class="keunggulan-item">
                         <div class="ikon-bulat">
                             @include('partials.ikon', ['nama' => $item['ikon']])

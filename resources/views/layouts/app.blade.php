@@ -27,6 +27,16 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
+    {{-- Motion scroll: elemen ".reveal" baru disembunyikan kalau JavaScript aktif (class "js").
+         Kalau main.js gagal dimuat dalam 4 detik, class "js" dicabut dan semua konten tetap tampil. --}}
+    <script>
+        (function () {
+            var h = document.documentElement;
+            h.classList.add('js');
+            setTimeout(function () { if (!window.__gerakSiap) h.classList.remove('js'); }, 4000);
+        })();
+    </script>
+
     {{-- Google dan pencarian --}}
     <title>{{ $judulHalaman }}</title>
     <meta name="description" content="{{ $deskripsi }}">
@@ -97,7 +107,7 @@
 
     {{-- ============ FOOTER ============ --}}
     <footer class="footer-situs">
-        <div class="container">
+        <div class="container reveal" data-reveal="fade">
             <div class="row gy-4">
                 <div class="col-md-5">
                     <p class="footer-nama">{{ $usaha['nama'] }}</p>

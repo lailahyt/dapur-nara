@@ -56,3 +56,36 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+---
+
+## Motion saat scroll (Dapur Nara)
+
+Setiap bagian halaman punya animasi saat di-scroll, baik ke bawah maupun kembali ke atas.
+
+**Cara menambah motion ke elemen baru:** beri class `reveal`.
+
+```html
+<h2 class="reveal">Judul</h2>
+<div class="reveal" data-reveal="zoom">Foto atau kartu</div>
+<p class="reveal" data-delay="150">Jeda manual 150 ms</p>
+```
+
+| Atribut | Hasil |
+|---|---|
+| `class="reveal"` | Naik dari bawah. Saat scroll ke atas, turun dari atas |
+| `data-reveal="fade"` | Hanya memudar |
+| `data-reveal="zoom"` | Membesar sambil memudar |
+| `data-reveal="skala"` | Hanya membesar, tanpa memudar (dipakai foto hero) |
+| `data-reveal="kiri"` / `"kanan"` | Geser dari samping, hanya di layar lebar (992 px ke atas) |
+| `data-delay="150"` | Jeda manual (ms). Tanpa ini, elemen yang masuk bersamaan muncul bergantian |
+
+**Catatan:**
+- Pasang `reveal` pada blok yang cukup besar (kolom, kartu, judul). Jangan pada baris kecil di dasar halaman, karena bisa tidak pernah terpicu.
+- Jangan pasang `reveal` pada elemen yang punya efek `transform` sendiri (hover, tekan). Bungkus dengan `div` atau pasang di kolom induknya.
+- Kode ada di `public/js/main.js` (bagian 3) dan `public/css/style.css` (bagian 12).
+
+**Mematikan motion:**
+- Seluruhnya: hapus skrip kecil bertanda "Motion scroll" di `resources/views/layouts/app.blade.php`.
+- Satu elemen: hapus class `reveal` dari elemen itu.
+- Pengunjung yang mengaktifkan "kurangi gerakan" di perangkatnya otomatis tidak melihat animasi.
