@@ -1,3 +1,4 @@
+@use('App\Support\Katering')
 @php
     // Semua data usaha diambil dari config/katering.php
     $usaha = config('katering');
@@ -120,7 +121,9 @@
                         <li>
                             <a href="{{ $usaha['instagram'] }}" target="_blank" rel="noopener">{{ $usaha['instagram_nama'] }}</a>
                         </li>
-                        {{-- Tautan WhatsApp ditambahkan di Langkah 4 setelah helper link WA ada --}}
+                        <li>
+                            <a href="{{ Katering::linkWaUmum() }}" target="_blank" rel="noopener">Chat via WhatsApp</a>
+                        </li>
                     </ul>
                 </div>
             </div>

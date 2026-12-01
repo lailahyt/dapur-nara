@@ -2,23 +2,19 @@
    Dapur Nara - CSS buatan sendiri
    Dimuat SETELAH Bootstrap, jadi aturan di sini boleh menimpa Bootstrap.
    Urutan: 1 Variabel, 2 Dasar, 3 Tombol, 4 Bagian halaman, 5 Navigasi,
-           6 Kartu dan harga, 7 Footer, 8 Gerak
+           6 Kartu dan harga, 7 Hero, 8 Keunggulan, 9 Paket menu,
+           10 Footer, 11 Gerak
    ========================================================================== */
 
 
 /* ---------- 1. Variabel ---------- */
 :root {
   /* Palet 60 / 30 / 10 */
-  --latar: #F6EFE6;
-  /* latar halaman, 60% */
-  --permukaan: #E9DCCB;
-  /* kartu, bagian selang-seling, 30% */
-  --teks: #2B1D14;
-  /* judul dan teks utama */
-  --aksen: #A8643A;
-  /* tombol, harga, penanda, 10% */
-  --redup: #8C7B6B;
-  /* teks pendukung (lihat catatan kontras di bawah) */
+  --latar: #F6EFE6;       /* latar halaman, 60% */
+  --permukaan: #E9DCCB;   /* kartu, bagian selang-seling, 30% */
+  --teks: #2B1D14;        /* judul dan teks utama */
+  --aksen: #A8643A;       /* tombol, harga, penanda, 10% */
+  --redup: #8C7B6B;       /* teks pendukung (lihat catatan kontras di bawah) */
 
   /* Font dengan cadangan jika font Google belum termuat */
   --font-judul: 'Lora', Georgia, serif;
@@ -63,21 +59,14 @@ body {
   padding-top: var(--tinggi-nav);
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
+h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-judul);
   font-weight: 600;
   line-height: 1.25;
   color: var(--teks);
 }
 
-h1 {
-  font-size: clamp(2rem, 1.4rem + 2.6vw, 3rem);
-}
+h1 { font-size: clamp(2rem, 1.4rem + 2.6vw, 3rem); }
 
 /* Tautan biasa: warna teks, garis bawah beraksen (aksen hanya untuk garis, bukan huruf) */
 a {
@@ -85,10 +74,7 @@ a {
   text-decoration-color: var(--aksen);
   text-underline-offset: 0.2em;
 }
-
-a:hover {
-  color: var(--teks);
-}
+a:hover { color: var(--teks); }
 
 /* Penanda fokus keyboard yang jelas */
 a:focus-visible,
@@ -98,14 +84,8 @@ button:focus-visible {
 }
 
 /* Pemakaian terbatas, baca catatan kontras di atas */
-.teks-aksen {
-  color: var(--aksen);
-  font-weight: 600;
-}
-
-.teks-redup {
-  color: var(--redup);
-}
+.teks-aksen { color: var(--aksen); font-weight: 600; }
+.teks-redup { color: var(--redup); }
 
 
 /* ---------- 3. Tombol ---------- */
@@ -117,11 +97,9 @@ button:focus-visible {
   gap: 0.5rem;
   padding: 0.75rem 1.75rem;
   border: 2px solid var(--aksen);
-  border-radius: 50rem;
-  /* bentuk pil */
+  border-radius: 50rem;              /* bentuk pil */
   background: var(--aksen);
-  color: #fff;
-  /* teks putih di atas aksen */
+  color: #fff;                       /* teks putih di atas aksen */
   font-family: var(--font-isi);
   font-weight: 600;
   font-size: 1rem;
@@ -130,46 +108,32 @@ button:focus-visible {
   cursor: pointer;
   transition: filter 0.15s ease, transform 0.15s ease;
 }
-
 .btn-pil:hover,
 .btn-pil:focus-visible {
   color: #fff;
-  filter: brightness(0.9);
-  /* sedikit lebih gelap, tanpa warna baru */
+  filter: brightness(0.9);           /* sedikit lebih gelap, tanpa warna baru */
 }
-
-.btn-pil:active {
-  transform: translateY(1px);
-}
+.btn-pil:active { transform: translateY(1px); }
 
 
 /* ---------- 4. Bagian halaman ---------- */
-.bagian {
-  padding: 3.5rem 0;
-}
-
+.bagian { padding: 3.5rem 0; }
 @media (min-width: 768px) {
-  .bagian {
-    padding: 5rem 0;
-  }
+  .bagian { padding: 5rem 0; }
 }
 
 /* Bagian selang-seling memakai warna permukaan */
-.bagian-selang {
-  background: var(--permukaan);
-}
+.bagian-selang { background: var(--permukaan); }
 
 /* Judul tiap bagian + garis penanda beraksen */
 .judul-bagian {
   text-align: center;
   margin-bottom: 2.5rem;
 }
-
 .judul-bagian h2 {
   font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.25rem);
   margin-bottom: 0;
 }
-
 .judul-bagian::after {
   content: "";
   display: block;
@@ -179,7 +143,6 @@ button:focus-visible {
   border-radius: 2px;
   background: var(--aksen);
 }
-
 .judul-bagian p {
   max-width: 36rem;
   margin: 1rem auto 0;
@@ -208,11 +171,7 @@ button:focus-visible {
   font-weight: 600;
   font-size: 1.35rem;
 }
-
-.logo-ikon {
-  color: var(--aksen);
-  flex-shrink: 0;
-}
+.logo-ikon { color: var(--aksen); flex-shrink: 0; }
 
 .nav-utama .navbar-toggler {
   border-color: color-mix(in srgb, var(--teks) 40%, transparent);
@@ -223,15 +182,10 @@ button:focus-visible {
   font-weight: 500;
   padding: 0.65rem 0.75rem;
 }
-
-.nav-utama .nav-link:hover {
-  box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--aksen) 50%, transparent);
-}
-
+.nav-utama .nav-link:hover { box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--aksen) 50%, transparent); }
 .nav-utama .nav-link.active {
   font-weight: 600;
-  box-shadow: inset 0 -2px 0 var(--aksen);
-  /* penanda bagian yang sedang dibaca */
+  box-shadow: inset 0 -2px 0 var(--aksen);   /* penanda bagian yang sedang dibaca */
 }
 
 /* Layar kecil: menu turun sebagai daftar, penanda di sisi kiri */
@@ -241,14 +195,8 @@ button:focus-visible {
     overflow-y: auto;
     padding-bottom: 0.75rem;
   }
-
-  .nav-utama .nav-link:hover {
-    box-shadow: inset 3px 0 0 color-mix(in srgb, var(--aksen) 50%, transparent);
-  }
-
-  .nav-utama .nav-link.active {
-    box-shadow: inset 3px 0 0 var(--aksen);
-  }
+  .nav-utama .nav-link:hover { box-shadow: inset 3px 0 0 color-mix(in srgb, var(--aksen) 50%, transparent); }
+  .nav-utama .nav-link.active { box-shadow: inset 3px 0 0 var(--aksen); }
 }
 
 
@@ -270,27 +218,141 @@ button:focus-visible {
 }
 
 
-/* ---------- 7. Footer ---------- */
+/* ---------- 7. Hero ---------- */
+/* Dua kolom di laptop, bertumpuk di HP (teks dulu, foto di bawahnya) */
+.hero { padding: 2.5rem 0 3.5rem; }
+@media (min-width: 992px) {
+  .hero { padding: 4rem 0 5rem; }
+}
+.hero .lead {
+  margin-bottom: 1.75rem;
+  font-size: 1.125rem;
+  font-weight: 400;
+}
+.hero-catatan {
+  margin: 1rem 0 0;
+  font-size: 0.95rem;
+}
+.hero-foto {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: calc(var(--radius-kartu) * 1.5);
+}
+
+
+/* ---------- 8. Keunggulan ---------- */
+.keunggulan-item { text-align: center; }
+.keunggulan-item h3 {
+  margin-bottom: 0.5rem;
+  font-size: 1.2rem;
+}
+/* Lingkaran ikon: ikon beraksen di atas --latar (kontras 4:1, cukup untuk ikon) */
+.ikon-bulat {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.75rem;
+  height: 3.75rem;
+  margin-bottom: 1rem;
+  border-radius: 50%;
+  background: var(--latar);
+  color: var(--aksen);
+}
+
+
+/* ---------- 9. Paket menu ---------- */
+.kartu-paket {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;                       /* sudut foto ikut membulat */
+  background: var(--permukaan);
+  border-radius: var(--radius-kartu);
+}
+.kartu-paket img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.kartu-paket-isi {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1.5rem;
+}
+.kartu-paket h3 {
+  margin-bottom: 0.25rem;
+  font-size: 1.4rem;
+}
+.kartu-paket .harga { margin-bottom: 0.75rem; }
+
+/* "/ box" memakai warna teks biasa; hanya angka harga yang beraksen */
+.harga-satuan {
+  font-family: var(--font-isi);
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--teks);
+}
+
+/* Keterangan "sudah termasuk Es Teh": teks gelap di atas pil berlatar --latar */
+.label-termasuk {
+  align-self: flex-start;
+  margin-bottom: 1rem;
+  padding: 0.3rem 0.9rem;
+  border-radius: 50rem;
+  background: var(--latar);
+  color: var(--teks);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.daftar-isi {
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+.daftar-isi li {
+  position: relative;
+  margin-bottom: 0.35rem;
+  padding-left: 1.4rem;
+}
+.daftar-isi li::before {                  /* titik penanda beraksen */
+  content: "";
+  position: absolute;
+  top: 0.65em;
+  left: 0.25rem;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: var(--aksen);
+}
+
+/* Tombol pesan selalu di dasar kartu dan selebar kartu, walau isi paket berbeda panjang */
+.kartu-paket .btn-pil {
+  width: 100%;
+  margin-top: auto;
+}
+
+
+/* ---------- 10. Footer ---------- */
 /* Latar gelap dari --teks, huruf dari --latar. Tidak memakai aksen atau redup di sini. */
 .footer-situs {
   padding: 3rem 0 1.5rem;
   background: var(--teks);
   color: var(--latar);
 }
-
 .footer-situs a {
   color: var(--latar);
   text-decoration-color: color-mix(in srgb, var(--latar) 45%, transparent);
 }
-
-.footer-situs a:hover {
-  text-decoration-color: var(--latar);
-}
-
+.footer-situs a:hover { text-decoration-color: var(--latar); }
 .footer-situs a:focus-visible,
-.footer-situs button:focus-visible {
-  outline-color: var(--latar);
-}
+.footer-situs button:focus-visible { outline-color: var(--latar); }
 
 .footer-nama {
   margin-bottom: 0.5rem;
@@ -298,42 +360,26 @@ button:focus-visible {
   font-weight: 600;
   font-size: 1.5rem;
 }
-
 .footer-judul {
   margin-bottom: 0.75rem;
   font-weight: 600;
 }
-
-.footer-teks {
-  color: color-mix(in srgb, var(--latar) 80%, transparent);
-}
-
-.footer-situs li {
-  margin-bottom: 0.35rem;
-}
-
+.footer-teks { color: color-mix(in srgb, var(--latar) 80%, transparent); }
+.footer-situs li { margin-bottom: 0.35rem; }
 .footer-garis {
   margin: 2rem 0 1rem;
   border-color: var(--latar);
   opacity: 0.2;
 }
-
 .footer-hak {
   font-size: 0.875rem;
   color: color-mix(in srgb, var(--latar) 80%, transparent);
 }
 
 
-/* ---------- 8. Gerak ---------- */
+/* ---------- 11. Gerak ---------- */
 /* Hormati pengguna yang mematikan animasi di perangkatnya */
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    transition: none !important;
-  }
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
 }

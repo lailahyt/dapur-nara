@@ -1,0 +1,78 @@
+<?php
+
+namespace App\Support;
+
+/**
+ * Fungsi pembantu (helper) untuk halaman Dapur Nara.
+ *
+ * Dibuat sebagai class dengan method static supaya langsung dikenali Laravel
+ * (autoload PSR-4), tanpa mengubah composer.json. Di Blade dipakai begini:
+ *
+ *     @use('App\Support\Katering')
+ *     {{ Katering::rupiah(25000) }}                       -> Rp25.000
+ *     {{ Katering::linkWaPaket($paket) }}                 -> https://wa.me/...?text=...
+ *
+ * Semua teks dan nomor diambil dari config/katering.php.
+ */
+class Katering
+{
+    /** 25000 -> "Rp25.000". Harga disimpan sebagai angka, format dibuat di sini. */
+    public static function rupiah(int|float $angka): string
+    {
+        return 'Rp' . number_format($angka, 0, ',', '.');
+    }
+
+    /**
+     * Link WhatsApp: https://wa.me/<nomor>?text=<teks yang sudah di-encode>
+     * Tanpa $pesan, dipakai pesan umum dari config.
+     */
+    public static function linkWa(?string $pesan = null): string
+    {
+        $pesan ??= self::pesanUmum();
+
+        return 'https://wa.me/' . self::nomorWa() . '?text=' . rawurlencode($pesan);
+    }
+
+    /** Link WhatsApp dengan pesan umum (tombol hero, footer, tombol melayang). */
+    public static function linkWaUmum(): string
+    {
+        return self::linkWa(self::pesanUmum());
+    }
+
+    /** Link WhatsApp dengan pesan yang menyebut nama paket. */
+    public static function linkWaPaket(array $paket): string
+    {
+        return self::linkWa(self::pesanPaket($paket));
+    }
+
+    /** Contoh hasil: "Halo Dapur Nara, saya mau pesan Paket Hemat" */
+    public static function pesanPaket(array $paket): string
+    {
+        return strtr(config('katering.wa_pesan_paket'), [
+            ':usaha' => config('katering.nama'),
+            ':paket' => $paket['nama'],
+        ]);
+    }
+
+    public static function pesanUmum(): string
+    {
+        return strtr(config('katering.wa_pesan_umum'), [
+            ':usaha' => config('katering.nama'),
+        ]);
+    }
+
+    /**
+     * Nomor WhatsApp dalam format internasional tanpa tanda apa pun (6281234567890).
+     * Tanda +, spasi, dan tanda hubung dibuang. Awalan 0 diganti 62 (Indonesia).
+     */
+    public static function nomorWa(): string
+    {
+        $nomor = preg_replace('/\D+/', '', (string) config('katering.whatsapp'));
+
+        if (str_starts_with($nomor, '0')) {
+            $nomor = '62' . substr($nomor, 1);
+        }
+
+        return $nomor;
+    }
+}
