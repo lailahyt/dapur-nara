@@ -1,0 +1,339 @@
+/* ==========================================================================
+   Dapur Nara - CSS buatan sendiri
+   Dimuat SETELAH Bootstrap, jadi aturan di sini boleh menimpa Bootstrap.
+   Urutan: 1 Variabel, 2 Dasar, 3 Tombol, 4 Bagian halaman, 5 Navigasi,
+           6 Kartu dan harga, 7 Footer, 8 Gerak
+   ========================================================================== */
+
+
+/* ---------- 1. Variabel ---------- */
+:root {
+  /* Palet 60 / 30 / 10 */
+  --latar: #F6EFE6;
+  /* latar halaman, 60% */
+  --permukaan: #E9DCCB;
+  /* kartu, bagian selang-seling, 30% */
+  --teks: #2B1D14;
+  /* judul dan teks utama */
+  --aksen: #A8643A;
+  /* tombol, harga, penanda, 10% */
+  --redup: #8C7B6B;
+  /* teks pendukung (lihat catatan kontras di bawah) */
+
+  /* Font dengan cadangan jika font Google belum termuat */
+  --font-judul: 'Lora', Georgia, serif;
+  --font-isi: 'Poppins', system-ui, sans-serif;
+
+  --radius-kartu: 1.25rem;
+  --tinggi-nav: 4rem;
+
+  /* Arahkan Bootstrap ke palet kita */
+  --bs-body-bg: var(--latar);
+  --bs-body-color: var(--teks);
+  --bs-body-font-family: var(--font-isi);
+  --bs-heading-color: var(--teks);
+}
+
+/*
+  CATATAN KONTRAS
+  - Teks --teks di atas --latar dan --permukaan: sangat jelas.
+  - Teks putih di atas --aksen: aman untuk tombol.
+  - --aksen sebagai teks: hanya untuk teks BESAR atau TEBAL (harga, judul kecil).
+    Di atas --permukaan (kartu) rasionya lebih rendah daripada di atas --latar,
+    jadi harga di kartu dibuat besar (24px ke atas).
+  - --redup: hanya untuk keterangan pendukung yang tidak penting. Jangan dipakai
+    di atas --permukaan, dan jangan untuk syarat pesanan atau info penting.
+*/
+
+
+/* ---------- 2. Dasar ---------- */
+html {
+  scroll-behavior: smooth;
+  /* Beri jarak agar judul bagian tidak tertutup navigasi saat melompat ke #id */
+  scroll-padding-top: calc(var(--tinggi-nav) + 0.5rem);
+}
+
+body {
+  font-family: var(--font-isi);
+  font-weight: 400;
+  line-height: 1.65;
+  background: var(--latar);
+  color: var(--teks);
+  /* Navigasi memakai fixed-top, jadi isi halaman digeser turun setinggi navigasi */
+  padding-top: var(--tinggi-nav);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-judul);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--teks);
+}
+
+h1 {
+  font-size: clamp(2rem, 1.4rem + 2.6vw, 3rem);
+}
+
+/* Tautan biasa: warna teks, garis bawah beraksen (aksen hanya untuk garis, bukan huruf) */
+a {
+  color: var(--teks);
+  text-decoration-color: var(--aksen);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--teks);
+}
+
+/* Penanda fokus keyboard yang jelas */
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--teks);
+  outline-offset: 3px;
+}
+
+/* Pemakaian terbatas, baca catatan kontras di atas */
+.teks-aksen {
+  color: var(--aksen);
+  font-weight: 600;
+}
+
+.teks-redup {
+  color: var(--redup);
+}
+
+
+/* ---------- 3. Tombol ---------- */
+/* Pakai class ini SENDIRIAN (tanpa class "btn" Bootstrap). Bisa di <a> maupun <button>. */
+.btn-pil {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.75rem;
+  border: 2px solid var(--aksen);
+  border-radius: 50rem;
+  /* bentuk pil */
+  background: var(--aksen);
+  color: #fff;
+  /* teks putih di atas aksen */
+  font-family: var(--font-isi);
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: filter 0.15s ease, transform 0.15s ease;
+}
+
+.btn-pil:hover,
+.btn-pil:focus-visible {
+  color: #fff;
+  filter: brightness(0.9);
+  /* sedikit lebih gelap, tanpa warna baru */
+}
+
+.btn-pil:active {
+  transform: translateY(1px);
+}
+
+
+/* ---------- 4. Bagian halaman ---------- */
+.bagian {
+  padding: 3.5rem 0;
+}
+
+@media (min-width: 768px) {
+  .bagian {
+    padding: 5rem 0;
+  }
+}
+
+/* Bagian selang-seling memakai warna permukaan */
+.bagian-selang {
+  background: var(--permukaan);
+}
+
+/* Judul tiap bagian + garis penanda beraksen */
+.judul-bagian {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.judul-bagian h2 {
+  font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.25rem);
+  margin-bottom: 0;
+}
+
+.judul-bagian::after {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 3px;
+  margin: 1rem auto 0;
+  border-radius: 2px;
+  background: var(--aksen);
+}
+
+.judul-bagian p {
+  max-width: 36rem;
+  margin: 1rem auto 0;
+}
+
+
+/* ---------- 5. Navigasi ---------- */
+.nav-utama {
+  min-height: var(--tinggi-nav);
+  background: var(--latar);
+  border-bottom: 1px solid color-mix(in srgb, var(--redup) 35%, transparent);
+
+  /* Variabel navbar Bootstrap diarahkan ke palet kita */
+  --bs-navbar-color: var(--teks);
+  --bs-navbar-hover-color: var(--teks);
+  --bs-navbar-active-color: var(--teks);
+  --bs-navbar-brand-color: var(--teks);
+  --bs-navbar-brand-hover-color: var(--teks);
+}
+
+.nav-utama .navbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-judul);
+  font-weight: 600;
+  font-size: 1.35rem;
+}
+
+.logo-ikon {
+  color: var(--aksen);
+  flex-shrink: 0;
+}
+
+.nav-utama .navbar-toggler {
+  border-color: color-mix(in srgb, var(--teks) 40%, transparent);
+}
+
+.nav-utama .nav-link {
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding: 0.65rem 0.75rem;
+}
+
+.nav-utama .nav-link:hover {
+  box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--aksen) 50%, transparent);
+}
+
+.nav-utama .nav-link.active {
+  font-weight: 600;
+  box-shadow: inset 0 -2px 0 var(--aksen);
+  /* penanda bagian yang sedang dibaca */
+}
+
+/* Layar kecil: menu turun sebagai daftar, penanda di sisi kiri */
+@media (max-width: 991.98px) {
+  .nav-utama .navbar-collapse {
+    max-height: calc(100vh - var(--tinggi-nav));
+    overflow-y: auto;
+    padding-bottom: 0.75rem;
+  }
+
+  .nav-utama .nav-link:hover {
+    box-shadow: inset 3px 0 0 color-mix(in srgb, var(--aksen) 50%, transparent);
+  }
+
+  .nav-utama .nav-link.active {
+    box-shadow: inset 3px 0 0 var(--aksen);
+  }
+}
+
+
+/* ---------- 6. Kartu dan harga ---------- */
+.kartu {
+  background: var(--permukaan);
+  border-radius: var(--radius-kartu);
+  padding: 1.5rem;
+}
+
+/* Harga: aksen dipakai sebagai teks, jadi HARUS besar dan tebal (lihat catatan kontras) */
+.harga {
+  margin: 0;
+  font-family: var(--font-judul);
+  font-weight: 600;
+  font-size: 1.75rem;
+  line-height: 1.2;
+  color: var(--aksen);
+}
+
+
+/* ---------- 7. Footer ---------- */
+/* Latar gelap dari --teks, huruf dari --latar. Tidak memakai aksen atau redup di sini. */
+.footer-situs {
+  padding: 3rem 0 1.5rem;
+  background: var(--teks);
+  color: var(--latar);
+}
+
+.footer-situs a {
+  color: var(--latar);
+  text-decoration-color: color-mix(in srgb, var(--latar) 45%, transparent);
+}
+
+.footer-situs a:hover {
+  text-decoration-color: var(--latar);
+}
+
+.footer-situs a:focus-visible,
+.footer-situs button:focus-visible {
+  outline-color: var(--latar);
+}
+
+.footer-nama {
+  margin-bottom: 0.5rem;
+  font-family: var(--font-judul);
+  font-weight: 600;
+  font-size: 1.5rem;
+}
+
+.footer-judul {
+  margin-bottom: 0.75rem;
+  font-weight: 600;
+}
+
+.footer-teks {
+  color: color-mix(in srgb, var(--latar) 80%, transparent);
+}
+
+.footer-situs li {
+  margin-bottom: 0.35rem;
+}
+
+.footer-garis {
+  margin: 2rem 0 1rem;
+  border-color: var(--latar);
+  opacity: 0.2;
+}
+
+.footer-hak {
+  font-size: 0.875rem;
+  color: color-mix(in srgb, var(--latar) 80%, transparent);
+}
+
+
+/* ---------- 8. Gerak ---------- */
+/* Hormati pengguna yang mematikan animasi di perangkatnya */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
