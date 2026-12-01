@@ -75,4 +75,15 @@ class Katering
 
         return $nomor;
     }
+
+    /**
+     * Nomor WhatsApp untuk ditampilkan di halaman: "+62 812-3456-7890".
+     * Hanya untuk tampilan. Tautan tetap memakai nomorWa().
+     */
+    public static function nomorWaTampil(): string
+    {
+        $lokal = substr(self::nomorWa(), 2); // buang awalan 62
+
+        return '+62 ' . substr($lokal, 0, 3) . '-' . substr($lokal, 3, 4) . '-' . substr($lokal, 7);
+    }
 }

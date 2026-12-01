@@ -59,7 +59,7 @@ return [
     'alamat' => 'Jl. Contoh No. 12, Kota Contoh',
     'peta'   => [
         'tautan' => 'https://www.google.com/maps/search/?api=1&query=Dapur+Nara',
-        'embed'  => null,
+        'embed'  => 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d63722.74467047038!2d114.66284922167972!3d-3.429897000000003!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2de6830004386ec3%3A0x6323aa1ce8f231ab!2sdapur%20nara!5e0!3m2!1sid!2sid!4v1796104943329!5m2!1sid!2sid" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin',
     ],
 
     // ---------------------------------------------------------------
