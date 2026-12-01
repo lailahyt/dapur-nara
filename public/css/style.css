@@ -3,7 +3,7 @@
    Dimuat SETELAH Bootstrap, jadi aturan di sini boleh menimpa Bootstrap.
    Urutan: 1 Variabel, 2 Dasar, 3 Tombol, 4 Bagian halaman, 5 Navigasi,
            6 Kartu dan harga, 7 Hero, 8 Keunggulan, 9 Paket menu (9b-9g: cara pesan, syarat, galeri,
-           testimoni, FAQ, kontak), 10 Footer, 11 Gerak, 12 Motion saat scroll
+           testimoni, FAQ, kontak), 10 Footer (10b: tombol WhatsApp melayang), 11 Gerak, 12 Motion saat scroll
    ========================================================================== */
 
 
@@ -217,6 +217,18 @@ button:focus-visible {
 
 .nav-utama .navbar-toggler {
   border-color: color-mix(in srgb, var(--teks) 40%, transparent);
+  --bs-navbar-toggler-focus-width: 0;
+  /* matikan cincin tebal bawaan Bootstrap yang menetap setelah disentuh */
+}
+
+.nav-utama .navbar-toggler:focus {
+  box-shadow: none;
+}
+
+/* Penanda fokus hanya untuk pengguna keyboard, tipis dan jelas */
+.nav-utama .navbar-toggler:focus-visible {
+  outline: 2px solid var(--teks);
+  outline-offset: 2px;
 }
 
 .nav-utama .nav-link {
@@ -815,6 +827,81 @@ button:focus-visible {
 .footer-hak {
   font-size: 0.875rem;
   color: color-mix(in srgb, var(--latar) 80%, transparent);
+}
+
+
+/* ---------- 10b. Tombol WhatsApp melayang ---------- */
+/* Tetap di pojok kanan bawah. z-index 1020: di bawah navigasi Bootstrap (1030), jadi menu HP
+   yang terbuka menutupinya. Tanpa "reveal": elemen fixed tidak perlu animasi masuk. */
+.wa-melayang {
+  position: fixed;
+  right: 1rem;
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  z-index: 1020;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-width: 3.5rem;
+  height: 3.5rem;
+  /* area sentuh yang nyaman */
+  padding: 0 1.4rem;
+  border: 2px solid var(--latar);
+  /* cincin tipis agar terpisah dari latar apa pun */
+  border-radius: 50rem;
+  background: var(--aksen);
+  color: #fff;
+  /* putih di atas aksen: aman untuk tombol */
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--teks) 28%, transparent);
+  transition: transform 0.2s ease, filter 0.15s ease;
+}
+
+.wa-melayang:hover,
+.wa-melayang:focus-visible {
+  color: #fff;
+  filter: brightness(0.9);
+}
+
+.wa-melayang:focus-visible {
+  outline: 3px solid var(--teks);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .wa-melayang:hover {
+    transform: translateY(-3px);
+  }
+}
+
+.wa-melayang svg {
+  flex-shrink: 0;
+}
+
+/* HP: hanya ikon, bundar */
+@media (max-width: 575.98px) {
+  .wa-melayang {
+    padding: 0;
+    width: 3.5rem;
+  }
+
+  .wa-melayang-teks {
+    display: none;
+  }
+
+  /* Beri ruang di dasar footer supaya tombol tidak menutupi teks terakhir */
+  .footer-situs {
+    padding-bottom: 5.5rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .wa-melayang {
+    right: 1.5rem;
+    bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+  }
 }
 
 
