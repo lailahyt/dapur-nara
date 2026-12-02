@@ -42,7 +42,7 @@ return [
     // ---------------------------------------------------------------
 
     // CONTOH: nomor demo. Format internasional tanpa +, 0, spasi, atau tanda hubung.
-    'whatsapp' => '6281234567890',
+    'whatsapp' => '6282352704890',
 
     // Pesan awal di WhatsApp. :usaha dan :paket diganti lewat helper di Langkah 4.
     'wa_pesan_umum'  => 'Halo :usaha, saya mau tanya soal pesanan nasi box.',
@@ -50,7 +50,7 @@ return [
 
     // CONTOH
     'jam_layanan'   => 'Setiap hari, 07.00 - 20.00',
-    'area_antar'    => 'Dalam kota dan sekitarnya',
+    'area_antar'    => 'Kota Banjarmasin (antar gratis)',
     'instagram'     => 'https://www.instagram.com/dapurnara.contoh',
     'instagram_nama' => '@dapurnara.contoh',
 
@@ -160,8 +160,8 @@ return [
     'syarat' => [
         ['label' => 'Minimal pesan',   'isi' => '20 box per pesanan'],
         ['label' => 'Waktu pesan',     'isi' => 'Paling lambat 2 hari sebelum hari pengiriman'],
-        ['label' => 'Area antar',      'isi' => 'Dalam kota dan sekitarnya. Di luar area, tanya dulu lewat WhatsApp'],
-        ['label' => 'Cara bayar',      'isi' => 'Transfer bank atau e-wallet. DP 50% saat konfirmasi, pelunasan sebelum pengiriman'],
+        ['label' => 'Area antar',      'isi' => 'Antar gratis di Kota Banjarmasin. Di luar kota, pesanan diambil sendiri'],
+        ['label' => 'Cara bayar',      'isi' => 'Transfer bank atau e-wallet. DP 50% saat pesan, pelunasan saat pesanan diambil atau diantar'],
     ],
 
     // ---------------------------------------------------------------
@@ -203,11 +203,11 @@ return [
         ],
         [
             'tanya'  => 'Apakah bisa diantar ke kantor atau lokasi acara?',
-            'jawab'  => 'Bisa. Kami antar ke rumah, kantor, atau lokasi acara di area layanan. Untuk lokasi di luar area, tanya dulu lewat WhatsApp.',
+            'jawab'  => 'Bisa. Antar gratis ke rumah, kantor, atau lokasi acara di Kota Banjarmasin. Untuk lokasi di luar kota, pesanan diambil sendiri.',
         ],
         [
             'tanya'  => 'Bagaimana cara membayar?',
-            'jawab'  => 'Lewat transfer bank atau e-wallet. DP 50% saat konfirmasi, sisanya dilunasi sebelum pesanan diantar.',
+            'jawab'  => 'Lewat transfer bank atau e-wallet. DP 50% saat pesan, sisanya dilunasi saat pesanan diambil atau diantar.',
         ],
         [
             'tanya'  => 'Bisakah isi paket diubah?',
@@ -225,6 +225,60 @@ return [
         ['foto' => 'images/galeri-4.jpg', 'alt' => 'Es Teh yang disajikan bersama nasi box'],
         ['foto' => 'images/galeri-5.jpg', 'alt' => 'Pengantaran nasi box ke lokasi acara'],
         ['foto' => 'images/galeri-6.jpg', 'alt' => 'Paket nasi box untuk rapat kantor'],
+    ],
+
+    // ---------------------------------------------------------------
+    // Aturan pesanan (Tahap 2)
+    // ---------------------------------------------------------------
+    // Dibaca lewat App\Support\Pengaturan::get('kunci'). Jangan dibaca
+    // langsung dengan config() di tempat lain, supaya di Tahap 3 sumbernya
+    // bisa diganti ke database tanpa mengubah kode pemakai.
+    'pesanan' => [
+        // Total box per tanggal. Admin bisa mengubah per tanggal di halaman Kuota.
+        'kuota_harian' => 50,
+
+        // Total semua paket dalam satu pesanan (sama dengan teks di landing page).
+        'minimal_box' => 20,
+
+        // Pesan paling lambat H-2 sebelum tanggal ambil atau antar.
+        'batas_hari' => 2,
+
+        // Besar DP dalam persen dari total (dibulatkan ke atas ke ribuan terdekat).
+        'dp_persen' => 50,
+
+        // Batas waktu bayar DP, dalam jam setelah pesan. Tahap 2 hanya menampilkan
+        // batasnya, admin yang membatalkan secara manual.
+        'batas_jam_dp' => 24,
+
+        // Pilihan jam ambil atau antar, per 1 jam.
+        'jam' => [
+            '08.00',
+            '09.00',
+            '10.00',
+            '11.00',
+            '12.00',
+            '13.00',
+            '14.00',
+            '15.00',
+            '16.00',
+            '17.00',
+        ],
+
+        // Area antar gratis: lima kecamatan di Kota Banjarmasin.
+        'kecamatan' => [
+            'Banjarmasin Barat',
+            'Banjarmasin Selatan',
+            'Banjarmasin Tengah',
+            'Banjarmasin Timur',
+            'Banjarmasin Utara',
+        ],
+
+        // CONTOH: data rekening demo. Ganti dengan data asli sebelum dipakai sungguhan.
+        'rekening' => [
+            'bank'  => 'Bank Contoh',
+            'nomor' => '1234567890',
+            'nama'  => 'Dapur Nara (contoh)',
+        ],
     ],
 
 ];
