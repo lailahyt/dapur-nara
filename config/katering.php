@@ -42,7 +42,7 @@ return [
     // ---------------------------------------------------------------
 
     // CONTOH: nomor demo. Format internasional tanpa +, 0, spasi, atau tanda hubung.
-    'whatsapp' => '6282352704890',
+    'whatsapp' => '6281234567890',
 
     // Pesan awal di WhatsApp. :usaha dan :paket diganti lewat helper di Langkah 4.
     'wa_pesan_umum'  => 'Halo :usaha, saya mau tanya soal pesanan nasi box.',
@@ -225,6 +225,15 @@ return [
         ['foto' => 'images/galeri-4.jpg', 'alt' => 'Es Teh yang disajikan bersama nasi box'],
         ['foto' => 'images/galeri-5.jpg', 'alt' => 'Pengantaran nasi box ke lokasi acara'],
         ['foto' => 'images/galeri-6.jpg', 'alt' => 'Paket nasi box untuk rapat kantor'],
+    ],
+
+    // ---------------------------------------------------------------
+    // Akun admin (dibaca AdminSeeder dari .env, jangan ditulis di sini)
+    // ---------------------------------------------------------------
+    'admin' => [
+        'nama'     => env('ADMIN_NAME', 'Admin Dapur Nara'),
+        'email'    => env('ADMIN_EMAIL'),
+        'password' => env('ADMIN_PASSWORD'),
     ],
 
     // ---------------------------------------------------------------
