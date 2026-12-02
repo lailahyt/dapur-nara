@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\Admin\LoginController;
+use App\Http\Controllers\Admin\PesananController;
 use App\Http\Controllers\BerandaController;
 use Illuminate\Support\Facades\Route;
 
@@ -10,3 +12,31 @@ Route::get('/', BerandaController::class)->name('beranda');
 // Isinya diganti controller sungguhan di langkah 8 (/pesan) dan langkah 10 (/cek-status).
 Route::get('/pesan', fn() => response('Form pemesanan dibuat di langkah 8.'))->name('pesan');
 Route::get('/cek-status', fn() => response('Cek status pesanan dibuat di langkah 10.'))->name('cek-status');
+
+/*
+|--------------------------------------------------------------------------
+| Admin
+|--------------------------------------------------------------------------
+| /admin/login hanya untuk tamu (admin yang sudah masuk dialihkan ke daftar pesanan).
+| Semua rute lain di bawah /admin wajib login. Tamu dialihkan ke admin.login
+| (diatur di bootstrap/app.php).
+*/
+Route::prefix('admin')->name('admin.')->group(function () {
+
+    Route::middleware('guest')->group(function () {
+        Route::get('login', [LoginController::class, 'create'])->name('login');
+        Route::post('login', [LoginController::class, 'store'])->middleware('throttle:login');
+    });
+
+    Route::middleware('auth')->group(function () {
+        Route::get('/', fn() => redirect()->route('admin.pesanan.index'))->name('beranda');
+        Route::post('logout', [LoginController::class, 'destroy'])->name('logout');
+
+        Route::get('pesanan', [PesananController::class, 'index'])->name('pesanan.index');
+
+        // SEMENTARA: kerangka agar menu admin tidak mengarah ke halaman yang tidak ada.
+        // Diganti Route::resource('paket', ...) di langkah 5 dan controller kuota di langkah 6.
+        Route::view('paket', 'admin.sementara', ['judul' => 'Paket', 'langkah' => 5])->name('paket.index');
+        Route::view('kuota', 'admin.sementara', ['judul' => 'Kuota', 'langkah' => 6])->name('kuota.index');
+    });
+});

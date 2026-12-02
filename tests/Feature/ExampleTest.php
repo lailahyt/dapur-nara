@@ -2,11 +2,14 @@
 
 namespace Tests\Feature;
 
-// use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class ExampleTest extends TestCase
 {
+    // Beranda membaca tabel `paket`, jadi tabelnya harus dibuat dulu (SQLite dalam memori).
+    use RefreshDatabase;
+
     /**
      * A basic test example.
      */

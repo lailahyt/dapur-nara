@@ -1,5 +1,5 @@
 {{-- F1 Hero: judul, kalimat singkat, foto nasi box, tombol "Pesan Sekarang" (ke form /pesan)
-     dan tautan kecil "Tanya via WhatsApp".
+     dan tombol sekunder "Tanya via WhatsApp" (di samping di laptop, di bawah di HP).
      $paket (paket aktif dari database) dikirim oleh BerandaController. --}}
 @use('App\Support\Katering')
 @php
@@ -24,14 +24,13 @@
                 <h1 class="reveal">{{ $usaha['hero']['judul'] }}</h1>
                 <p class="lead reveal">{{ $usaha['hero']['kalimat'] }}</p>
 
-                {{-- Tombol dibungkus div agar motion tidak bentrok dengan efek tekan tombol --}}
-                <div class="reveal">
+                {{-- Tombol dibungkus div agar motion tidak bentrok dengan efek tekan tombol.
+                     Di HP bertumpuk (utama di atas), di layar lebih lebar berdampingan. --}}
+                <div class="hero-aksi reveal">
                     <a class="btn-pil" href="{{ route('pesan') }}">Pesan Sekarang</a>
-                    <div>
-                        <a class="tautan-kecil" href="{{ Katering::linkWaUmum() }}" target="_blank" rel="noopener">
-                            Tanya via WhatsApp
-                        </a>
-                    </div>
+                    <a class="btn-sekunder" href="{{ Katering::linkWaUmum() }}" target="_blank" rel="noopener">
+                        Tanya via WhatsApp
+                    </a>
                 </div>
 
                 @if ($hargaMulai !== null)

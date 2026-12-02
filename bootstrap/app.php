@@ -11,7 +11,12 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        // Tamu yang membuka halaman admin dialihkan ke login.
+        // Admin yang sudah masuk lalu membuka halaman login dialihkan ke daftar pesanan.
+        $middleware->redirectTo(
+            guests: fn () => route('admin.login'),
+            users: fn () => route('admin.pesanan.index'),
+        );
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

@@ -169,6 +169,45 @@ button:focus-visible {
   transform: translateY(1px);
 }
 
+/* Tombol sekunder (DESIGN 1.5): pil dengan garis 1,5 px --aksen-tua dan latar transparan.
+   Dipakai untuk pilihan kedua di samping tombol utama, misalnya "Tanya via WhatsApp".
+   Padding ditambah 0,5 px agar tingginya sama dengan .btn-pil (yang bergaris 2 px).
+   Kontras --aksen-tua di atas --latar 5,7:1, aman untuk teks kecil. */
+.btn-sekunder {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: calc(0.75rem + 0.5px) calc(1.75rem + 0.5px);
+  border: 1.5px solid var(--aksen-tua);
+  border-radius: 50rem;
+  background: transparent;
+  color: var(--aksen-tua);
+  font-family: var(--font-isi);
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.btn-sekunder:hover,
+.btn-sekunder:focus-visible {
+  color: var(--aksen-tua);
+  background: color-mix(in srgb, var(--aksen-tua) 10%, transparent);
+}
+
+.btn-sekunder:focus-visible {
+  outline: 3px solid var(--fokus);
+  outline-offset: 3px;
+}
+
+.btn-sekunder:active {
+  transform: translateY(1px);
+}
+
 /* Tautan kecil di bawah tombol utama ("Tanya via WhatsApp").
    Teks --aksen-tua (kontras 4,8:1 di atas --permukaan), area sentuh minimal 44 px. */
 .tautan-kecil {
@@ -347,6 +386,23 @@ button:focus-visible {
   margin-bottom: 1.75rem;
   font-size: 1.125rem;
   font-weight: 400;
+}
+
+/* Tombol hero: "Pesan Sekarang" (utama) dan "Tanya via WhatsApp" (sekunder).
+   HP: bertumpuk, utama di atas, keduanya selebar kolom.
+   576 px ke atas: berdampingan, dan turun ke baris baru kalau tidak muat. */
+.hero-aksi {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.75rem;
+}
+
+@media (min-width: 576px) {
+  .hero-aksi {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
 }
 
 .hero-catatan {
@@ -950,6 +1006,155 @@ button:focus-visible {
     right: 1.5rem;
     bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
   }
+}
+
+
+/* ---------- 10c. Komponen bersama Tahap 2 ---------- */
+/* Dipakai halaman publik baru (form, berhasil, cek status) dan halaman admin.
+   Sumber: DESIGN 1.4 dan 1.5. Teks bantuan memakai --teks-lembut, bukan --redup. */
+
+/* Kartu bergaris (bukan .kartu Tahap 1 yang berlatar --permukaan) */
+.kartu-garis {
+  padding: 1rem;
+  background: var(--kartu);
+  border: 1px solid var(--garis);
+  border-radius: 1rem;
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--teks) 8%, transparent);
+}
+
+@media (min-width: 768px) {
+  .kartu-garis {
+    padding: 1.5rem;
+  }
+}
+
+/* Keadaan kosong: ikon, kalimat singkat, lalu (opsional) satu tombol */
+.keadaan-kosong {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding-block: 2.5rem;
+  text-align: center;
+  color: var(--teks-lembut);
+}
+
+.keadaan-kosong h2 {
+  margin: 0.25rem 0 0;
+  font-family: var(--font-isi);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--teks);
+}
+
+.keadaan-kosong p {
+  max-width: 36ch;
+  margin: 0;
+  font-size: 0.9375rem;
+}
+
+/* Kolom isian: label di atas, input 48 px, huruf 16 px (agar HP tidak memperbesar layar) */
+.kolom {
+  margin-bottom: 1rem;
+}
+
+.kolom label {
+  display: block;
+  margin-bottom: 0.375rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--teks);
+}
+
+.kolom input,
+.kolom select,
+.kolom textarea {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 0.625rem 0.875rem;
+  font-family: var(--font-isi);
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--teks);
+  background: var(--kartu);
+  border: 1.5px solid var(--redup);
+  border-radius: 12px;
+}
+
+.kolom input:focus-visible,
+.kolom select:focus-visible,
+.kolom textarea:focus-visible {
+  outline: 3px solid var(--fokus);
+  outline-offset: 2px;
+  border-color: var(--fokus);
+}
+
+.kolom-bantuan {
+  margin: 0.375rem 0 0;
+  font-size: 0.875rem;
+  color: var(--teks-lembut);
+}
+
+/* Error input: garis bahaya, ikon, dan teks pesan (bukan hanya warna) */
+.kolom .kolom-salah {
+  border-color: var(--badge-bahaya-teks);
+}
+
+.kolom-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.375rem;
+  margin: 0.375rem 0 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--badge-bahaya-teks);
+}
+
+.kolom-error svg {
+  flex: none;
+  margin-top: 1px;
+}
+
+/* Notifikasi: strip dengan ikon dan teks, jenis sukses, peringatan, atau bahaya */
+.notif {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+  border-radius: 12px;
+  font-size: 0.9375rem;
+}
+
+.notif svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+.notif p {
+  margin: 0;
+}
+
+.notif:focus-visible {
+  outline: 3px solid var(--fokus);
+  outline-offset: 3px;
+}
+
+.notif-sukses {
+  background: var(--badge-sukses-bg);
+  color: var(--badge-sukses-teks);
+}
+
+.notif-peringatan {
+  background: var(--badge-peringatan-bg);
+  color: var(--badge-peringatan-teks);
+}
+
+.notif-bahaya {
+  background: var(--badge-bahaya-bg);
+  color: var(--badge-bahaya-teks);
 }
 
 

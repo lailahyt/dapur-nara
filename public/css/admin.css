@@ -1,0 +1,481 @@
+/* Dapur Nara - CSS halaman admin.
+   Hanya dimuat di layout admin dan halaman login admin (bukan di halaman publik).
+   Token warna, font, dan komponen bersama (.btn-pil, .kartu-garis, .kolom, .notif)
+   ada di style.css, yang dimuat lebih dulu.
+
+   Isi:
+   1. Dasar
+   2. Kerangka (menu samping 260 px di laptop)
+   3. Bilah atas dan menu pengguna
+   4. Navigasi bawah (HP dan tablet tegak, di bawah 992 px)
+   5. Login
+   6. Gerak (tenang: hanya fade singkat) */
+
+
+/* ---------- 1. Dasar ---------- */
+:root {
+  --lebar-samping: 260px;
+  --tinggi-atas: 64px;
+  --tinggi-bawah: 64px;
+}
+
+/* style.css memberi body jarak atas setinggi navigasi publik. Admin tidak memakainya. */
+body.admin {
+  padding-top: 0;
+  background: var(--latar);
+}
+
+/* Cincin fokus admin memakai --fokus (DESIGN 1.2) */
+body.admin a:focus-visible,
+body.admin button:focus-visible {
+  outline: 3px solid var(--fokus);
+  outline-offset: 3px;
+}
+
+/* Tautan untuk pengguna keyboard: lompat langsung ke isi halaman */
+.lompat-ke-isi {
+  position: absolute;
+  top: -4rem;
+  left: 0.75rem;
+  z-index: 2000;
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  background: var(--teks);
+  color: #fff;
+  text-decoration: none;
+}
+
+.lompat-ke-isi:focus {
+  top: 0.75rem;
+  color: #fff;
+}
+
+.admin-isi:focus {
+  outline: none;
+}
+
+
+/* ---------- 2. Kerangka ---------- */
+.admin-rangka {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.admin-utama {
+  min-width: 0;
+  /* mencegah tabel lebar mendorong halaman melebar */
+}
+
+/* Menu samping disembunyikan di bawah 992 px (diganti navigasi bawah) */
+.admin-samping {
+  display: none;
+}
+
+/* Isi halaman: lebar maksimal 1280 px. Di bawah 992 px diberi jarak bawah
+   (88 px + area aman perangkat) agar tidak tertutup navigasi bawah. */
+.admin-isi {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 1rem 1rem calc(88px + env(safe-area-inset-bottom, 0px));
+}
+
+@media (min-width: 992px) {
+  .admin-rangka {
+    display: grid;
+    grid-template-columns: var(--lebar-samping) minmax(0, 1fr);
+  }
+
+  .admin-samping {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
+    padding: 1.5rem 1rem 1rem;
+    overflow-y: auto;
+    background: var(--permukaan);
+    border-right: 1px solid var(--garis);
+  }
+
+  .admin-isi {
+    padding: 1.5rem 2rem 3rem;
+  }
+}
+
+/* Merek di puncak menu samping */
+.admin-merek {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.25rem 0.75rem 1.25rem;
+  font-family: var(--font-judul);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--teks);
+  text-decoration: none;
+}
+
+.admin-merek:hover {
+  color: var(--teks);
+}
+
+.admin-merek .logo-ikon,
+.login-logo .logo-ikon {
+  color: var(--aksen-tua);
+}
+
+/* Daftar menu samping */
+.admin-menu-samping ul {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.admin-menu-samping a,
+.admin-keluar button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.625rem 0.875rem;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--teks);
+  font-family: var(--font-isi);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.admin-menu-samping a:hover,
+.admin-keluar button:hover {
+  background: color-mix(in srgb, var(--teks) 6%, transparent);
+  color: var(--teks);
+}
+
+/* Menu aktif: latar aksen muda, teks --aksen-tua, garis --aksen di kiri (bukan hanya warna) */
+.admin-menu-samping a[aria-current="page"] {
+  background: color-mix(in srgb, var(--aksen) 12%, var(--kartu));
+  color: var(--aksen-tua);
+  font-weight: 600;
+}
+
+.admin-menu-samping a[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 0;
+  width: 4px;
+  border-radius: 0 4px 4px 0;
+  background: var(--aksen);
+}
+
+/* Tombol Keluar di dasar menu samping */
+.admin-keluar {
+  margin: auto 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--garis);
+}
+
+
+/* ---------- 3. Bilah atas dan menu pengguna ---------- */
+.admin-atas {
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: calc(var(--tinggi-atas) + env(safe-area-inset-top, 0px));
+  padding: env(safe-area-inset-top, 0px) 1rem 0;
+  background: var(--latar);
+  border-bottom: 1px solid var(--garis);
+}
+
+@media (min-width: 992px) {
+  .admin-atas {
+    padding-inline: 2rem;
+  }
+}
+
+/* Judul halaman di bilah atas. Satu-satunya <h1> di halaman admin. */
+.admin-judul {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  font-size: 1.5rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+@media (min-width: 992px) {
+  .admin-judul {
+    font-size: 1.75rem;
+  }
+}
+
+.admin-pengguna {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 4px 0.625rem 4px 4px;
+  border: 1px solid var(--garis);
+  border-radius: 50rem;
+  background: var(--kartu);
+  color: var(--teks);
+  font-family: var(--font-isi);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.admin-pengguna:hover {
+  background: var(--permukaan);
+}
+
+.admin-inisial {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--permukaan);
+  color: var(--aksen-tua);
+  font-weight: 600;
+}
+
+.admin-pengguna-nama {
+  max-width: 20ch;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* Menu terbuka: bayangan lebih tegas (DESIGN 1.4) */
+.admin-menu-pengguna {
+  --bs-dropdown-link-hover-bg: var(--permukaan);
+  --bs-dropdown-link-active-bg: var(--permukaan);
+  --bs-dropdown-link-active-color: var(--teks);
+  min-width: 220px;
+  padding: 0.5rem;
+  border: 1px solid var(--garis);
+  border-radius: 1rem;
+  background: var(--kartu);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--teks) 14%, transparent);
+}
+
+.admin-menu-pengguna .dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 44px;
+  border-radius: 10px;
+  color: var(--teks);
+  font-size: 0.9375rem;
+}
+
+.admin-menu-email {
+  color: var(--teks-lembut);
+  font-size: 0.875rem;
+  word-break: break-all;
+}
+
+
+/* ---------- 4. Navigasi bawah ---------- */
+/* Tiga slot (Pesanan, Paket, Kuota). Tinggi 64 px ditambah area aman perangkat.
+   Tiap slot: ikon 24 px di atas, label 14 px di bawah, area sentuh minimal 44 px. */
+.admin-bawah {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1030;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background: var(--kartu);
+  /* Garis atas dibuat dengan bayangan (bukan border) supaya tinggi bilah tepat 64 px + area aman */
+  box-shadow: 0 -1px 0 var(--garis);
+}
+
+.admin-bawah ul {
+  display: flex;
+  height: var(--tinggi-bawah);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.admin-bawah li {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.admin-bawah a {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  height: 100%;
+  min-width: 44px;
+  padding-top: 6px;
+  color: var(--teks-lembut);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.admin-bawah a:hover {
+  color: var(--teks);
+}
+
+/* Garis penanda di atas ikon. Hanya tampil di menu aktif, jadi tidak bergantung pada warna. */
+.admin-bawah a::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  width: 28px;
+  height: 3px;
+  margin-left: -14px;
+  border-radius: 3px;
+  background: var(--aksen);
+  transform: scaleX(0);
+}
+
+.admin-bawah a[aria-current="page"] {
+  color: var(--aksen-tua);
+  font-weight: 600;
+}
+
+.admin-bawah a[aria-current="page"]::before {
+  transform: scaleX(1);
+  animation: admin-garis 0.2s ease-out both;
+}
+
+@media (min-width: 992px) {
+  .admin-bawah {
+    display: none;
+  }
+}
+
+
+/* ---------- 5. Login ---------- */
+.login-tengah {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 1.5rem 1rem calc(1.5rem + env(safe-area-inset-bottom, 0px));
+}
+
+.login-kartu {
+  width: 100%;
+  max-width: 400px;
+  padding: 2rem 1.5rem;
+}
+
+@media (min-width: 576px) {
+  .login-kartu {
+    padding: 2.5rem 2rem;
+  }
+}
+
+.login-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  margin-bottom: 0.5rem;
+  font-family: var(--font-judul);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--teks);
+}
+
+.login-judul {
+  margin: 0 0 1.5rem;
+  font-size: 1.375rem;
+  text-align: center;
+}
+
+.login-tombol {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 0.5rem;
+}
+
+.login-kembali {
+  margin: 0;
+}
+
+.login-kembali a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--aksen-tua);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+
+/* ---------- 6. Gerak ---------- */
+/* Admin lebih tenang dari halaman publik: hanya fade singkat (200 sampai 250 ms) saat
+   halaman dibuka dan menu pengguna dibuka, serta garis penanda navigasi bawah (200 ms).
+   Hanya opacity dan transform. Semua dimatikan saat prefers-reduced-motion. */
+@keyframes admin-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes admin-garis {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.admin-isi,
+.login-kartu {
+  animation: admin-fade 0.22s ease-out both;
+}
+
+.admin-menu-pengguna.show {
+  animation: admin-fade 0.2s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .admin-isi,
+  .login-kartu,
+  .admin-menu-pengguna.show,
+  .admin-bawah a[aria-current="page"]::before {
+    animation: none !important;
+  }
+}
