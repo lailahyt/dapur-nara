@@ -21,6 +21,7 @@ return [
     'after_or_equal'  => ':attribute tidak boleh lebih awal dari :date.',
     'email'           => ':attribute harus berupa alamat email yang benar.',
     'exists'          => ':attribute yang dipilih tidak ditemukan.',
+    'file'            => ':attribute harus berupa file.',
     'image'           => ':attribute harus berupa gambar.',
     'in'              => ':attribute yang dipilih tidak sesuai.',
     'integer'         => ':attribute harus berupa angka bulat.',
@@ -89,6 +90,9 @@ return [
         'kuota'          => 'Kuota',
         'tanggal'        => 'Tanggal',
         'email'          => 'Email',
+        'foto_alt'       => 'Teks alternatif foto',
+        'sudah_termasuk' => 'Sudah termasuk',
+        'urutan'         => 'Urutan tampil',
         'password'       => 'Kata sandi',
     ],
 

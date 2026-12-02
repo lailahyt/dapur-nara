@@ -6,7 +6,6 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Support\Facades\Storage;
 
 #[Fillable(['kode', 'nama', 'harga', 'isi', 'foto', 'foto_alt', 'sudah_termasuk', 'aktif', 'urutan'])]
 class Paket extends Model
@@ -38,7 +37,7 @@ class Paket extends Model
     /**
      * Alamat gambar untuk <img>. Kolom `foto` bisa berisi dua jenis path:
      *  - "images/paket-a.jpg"  : file di public/ (data awal dari Tahap 1)
-     *  - "paket/xxxx.jpg"      : hasil unggahan admin, disimpan di disk "public"
+     *  - "paket/xxxx.jpg"      : hasil unggahan admin, disimpan di disk "public" (storage/app/public)
      * Mengembalikan null kalau paket belum punya foto.
      */
     public function fotoUrl(): ?string
@@ -51,6 +50,8 @@ class Paket extends Model
             return asset($this->foto);
         }
 
-        return Storage::disk('public')->url($this->foto);
+        // asset() memakai alamat yang sedang dibuka (mis. 127.0.0.1:8000), jadi foto tetap
+        // tampil walaupun APP_URL di .env belum disesuaikan. Butuh: php artisan storage:link
+        return asset('storage/' . $this->foto);
     }
 }

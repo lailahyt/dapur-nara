@@ -1158,6 +1158,57 @@ button:focus-visible {
 }
 
 
+/* Badge status: pil kecil, latar muda, teks tua (DESIGN 1.2). Status SELALU berupa teks.
+   Pakai: <span class="badge-status badge-sukses">Aktif</span>
+   Jenis: netral, proses, jalan, sukses, peringatan, bahaya (sama dengan hasil warna() pada enum). */
+.badge-status {
+  display: inline-block;
+  padding: 0.125rem 0.75rem;
+  border-radius: 50rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+.badge-netral {
+  background: var(--badge-netral-bg);
+  color: var(--badge-netral-teks);
+}
+
+.badge-proses {
+  background: var(--badge-proses-bg);
+  color: var(--badge-proses-teks);
+}
+
+.badge-jalan {
+  background: var(--badge-jalan-bg);
+  color: var(--badge-jalan-teks);
+}
+
+.badge-sukses {
+  background: var(--badge-sukses-bg);
+  color: var(--badge-sukses-teks);
+}
+
+.badge-peringatan {
+  background: var(--badge-peringatan-bg);
+  color: var(--badge-peringatan-teks);
+}
+
+.badge-bahaya {
+  background: var(--badge-bahaya-bg);
+  color: var(--badge-bahaya-teks);
+}
+
+/* Tombol berukuran kecil (di tabel), tetap setinggi area sentuh minimal 44 px */
+.btn-kecil {
+  padding-block: 0.5rem;
+  padding-inline: 1rem;
+  font-size: 0.875rem;
+}
+
+
 /* ---------- 11. Gerak ---------- */
 /* Hormati pengguna yang mematikan animasi di perangkatnya */
 @media (prefers-reduced-motion: reduce) {

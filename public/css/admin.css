@@ -437,6 +437,144 @@ body.admin button:focus-visible {
 }
 
 
+/* ---------- 5b. Toolbar, tabel, dan form admin ---------- */
+.admin-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.admin-toolbar p {
+  margin: 0;
+  color: var(--teks-lembut);
+}
+
+/* Tabel: header --permukaan, baris selang-seling tipis, dibungkus agar bisa digeser samping di HP */
+.tabel-bungkus {
+  overflow-x: auto;
+  background: var(--kartu);
+  border: 1px solid var(--garis);
+  border-radius: 1rem;
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--teks) 8%, transparent);
+}
+
+.tabel-bungkus:focus-visible {
+  outline: 3px solid var(--fokus);
+  outline-offset: 2px;
+}
+
+.tabel {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.tabel th,
+.tabel td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.tabel thead th {
+  background: var(--permukaan);
+  color: var(--teks);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tabel tbody tr:nth-child(even) {
+  background: color-mix(in srgb, var(--permukaan) 30%, transparent);
+}
+
+.tabel tbody tr + tr td {
+  border-top: 1px solid var(--garis);
+}
+
+/* Angka rata kanan-kiri tidak bergoyang saat berganti */
+.tabel-angka {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.tabel-kecil {
+  display: block;
+  color: var(--teks-lembut);
+  font-size: 0.8125rem;
+}
+
+.tabel-foto {
+  display: block;
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.tabel-foto-kosong {
+  display: grid;
+  place-items: center;
+  padding: 4px;
+  background: var(--permukaan);
+  color: var(--teks-lembut);
+  font-size: 0.6875rem;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.tabel-aksi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tabel-aksi form {
+  margin: 0;
+}
+
+/* Form tambah dan ubah */
+.form-admin {
+  max-width: 720px;
+}
+
+.form-admin textarea {
+  resize: vertical;
+}
+
+.form-admin input[type="file"] {
+  padding: 0.5rem 0.75rem;
+}
+
+.form-foto {
+  display: block;
+  width: 160px;
+  height: 120px;
+  margin-bottom: 0.75rem;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.form-aksi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.ringkasan-error {
+  margin: 0.25rem 0 0;
+  padding-left: 1.125rem;
+}
+
+.ringkasan-error a {
+  color: inherit;
+}
+
+
 /* ---------- 6. Gerak ---------- */
 /* Admin lebih tenang dari halaman publik: hanya fade singkat (200 sampai 250 ms) saat
    halaman dibuka dan menu pengguna dibuka, serta garis penanda navigasi bawah (200 ms).

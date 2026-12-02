@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\LoginController;
+use App\Http\Controllers\Admin\PaketController;
 use App\Http\Controllers\Admin\PesananController;
 use App\Http\Controllers\BerandaController;
 use Illuminate\Support\Facades\Route;
@@ -34,9 +35,13 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         Route::get('pesanan', [PesananController::class, 'index'])->name('pesanan.index');
 
-        // SEMENTARA: kerangka agar menu admin tidak mengarah ke halaman yang tidak ada.
-        // Diganti Route::resource('paket', ...) di langkah 5 dan controller kuota di langkah 6.
-        Route::view('paket', 'admin.sementara', ['judul' => 'Paket', 'langkah' => 5])->name('paket.index');
+        // Kelola paket: daftar, tambah, ubah. Paket tidak dihapus, hanya dinonaktifkan
+        // (item pesanan lama tetap menunjuk ke paketnya).
+        Route::resource('paket', PaketController::class)->except(['show', 'destroy']);
+        Route::patch('paket/{paket}/aktif', [PaketController::class, 'aktif'])->name('paket.aktif');
+
+        // SEMENTARA: kerangka agar menu Kuota tidak mengarah ke halaman yang tidak ada.
+        // Diganti controller kuota di langkah 6.
         Route::view('kuota', 'admin.sementara', ['judul' => 'Kuota', 'langkah' => 6])->name('kuota.index');
     });
 });
