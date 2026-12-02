@@ -39,14 +39,14 @@ class Katering
         return self::linkWa(self::pesanUmum());
     }
 
-    /** Link WhatsApp dengan pesan yang menyebut nama paket. */
-    public static function linkWaPaket(array $paket): string
+    /** Link WhatsApp dengan pesan yang menyebut nama paket. Menerima array atau model Paket. */
+    public static function linkWaPaket(array|\ArrayAccess $paket): string
     {
         return self::linkWa(self::pesanPaket($paket));
     }
 
     /** Contoh hasil: "Halo Dapur Nara, saya mau pesan Paket Hemat" */
-    public static function pesanPaket(array $paket): string
+    public static function pesanPaket(array|\ArrayAccess $paket): string
     {
         return strtr(config('katering.wa_pesan_paket'), [
             ':usaha' => config('katering.nama'),

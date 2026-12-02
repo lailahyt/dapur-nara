@@ -1,14 +1,19 @@
-{{-- F1 Hero: judul, kalimat singkat, foto nasi box, tombol "Pesan via WhatsApp" --}}
+{{-- F1 Hero: judul, kalimat singkat, foto nasi box, tombol "Pesan Sekarang" (ke form /pesan)
+     dan tautan kecil "Tanya via WhatsApp".
+     $paket (paket aktif dari database) dikirim oleh BerandaController. --}}
 @use('App\Support\Katering')
 @php
     $usaha = config('katering');
 
-    // Harga mulai diambil dari paket termurah, jadi otomatis ikut kalau harga diubah
-    $hargaMulai = collect($usaha['paket'])->min('harga');
+    // Harga mulai diambil dari paket aktif termurah, jadi otomatis ikut kalau harga diubah.
+    // Kosong (null) kalau belum ada paket aktif: baris keterangan harga disembunyikan.
+    $hargaMulai = $paket->min('harga');
 
     // Tampilkan "sudah termasuk ..." hanya kalau semua paket sama isinya (sekarang: Es Teh)
-    $termasuk = collect($usaha['paket'])->pluck('sudah_termasuk')->unique();
-    $keteranganTermasuk = $termasuk->count() === 1 ? ', sudah termasuk ' . $termasuk->first() : '';
+    $termasuk = $paket->pluck('sudah_termasuk')->unique();
+    $keteranganTermasuk = ($termasuk->count() === 1 && filled($termasuk->first()))
+        ? ', sudah termasuk ' . $termasuk->first()
+        : '';
 @endphp
 
 <section class="bagian hero" id="beranda">
@@ -21,14 +26,19 @@
 
                 {{-- Tombol dibungkus div agar motion tidak bentrok dengan efek tekan tombol --}}
                 <div class="reveal">
-                    <a class="btn-pil" href="{{ Katering::linkWaUmum() }}" target="_blank" rel="noopener">
-                        Pesan via WhatsApp
-                    </a>
+                    <a class="btn-pil" href="{{ route('pesan') }}">Pesan Sekarang</a>
+                    <div>
+                        <a class="tautan-kecil" href="{{ Katering::linkWaUmum() }}" target="_blank" rel="noopener">
+                            Tanya via WhatsApp
+                        </a>
+                    </div>
                 </div>
 
-                <p class="hero-catatan reveal">
-                    Mulai {{ Katering::rupiah($hargaMulai) }} per box{{ $keteranganTermasuk }}.
-                </p>
+                @if ($hargaMulai !== null)
+                    <p class="hero-catatan reveal">
+                        Mulai {{ Katering::rupiah($hargaMulai) }} per box{{ $keteranganTermasuk }}.
+                    </p>
+                @endif
             </div>
 
             <div class="col-lg-6">

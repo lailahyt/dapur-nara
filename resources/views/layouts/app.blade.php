@@ -20,6 +20,9 @@
         'faq' => 'FAQ',
         'kontak' => 'Kontak',
     ];
+
+    // Penanda menu "Cek Pesanan" saat halaman cek status sedang dibuka
+    $cekAktif = request()->routeIs('cek-status*');
 @endphp
 <!DOCTYPE html>
 <html lang="id">
@@ -70,7 +73,9 @@
     @stack('kepala')
 </head>
 
-<body data-bs-spy="scroll" data-bs-target="#menuUtama" data-bs-root-margin="-20% 0px -70% 0px" tabindex="0">
+{{-- Scrollspy hanya dipasang di beranda: halaman lain tidak punya bagian #paket, #faq, dst.
+     Tautan menu memakai route('beranda') supaya tetap benar dari halaman mana pun. --}}
+<body @if (request()->routeIs('beranda')) data-bs-spy="scroll" data-bs-target="#menuUtama" data-bs-root-margin="-20% 0px -70% 0px" @endif tabindex="0">
 
     {{-- ============ NAVIGASI (F14) ============ --}}
     <nav class="navbar navbar-expand-lg fixed-top nav-utama" aria-label="Menu utama">
@@ -100,6 +105,11 @@
                                 href="{{ route('beranda') }}#{{ $id }}">{{ $teks }}</a>
                         </li>
                     @endforeach
+                    <li class="nav-item">
+                        <a class="nav-link @if ($cekAktif) active @endif"
+                            @if ($cekAktif) aria-current="page" @endif
+                            href="{{ route('cek-status') }}">Cek Pesanan</a>
+                    </li>
                 </ul>
             </div>
         </div>
@@ -125,6 +135,7 @@
                         @foreach ($menu as $id => $teks)
                             <li><a href="{{ route('beranda') }}#{{ $id }}">{{ $teks }}</a></li>
                         @endforeach
+                        <li><a href="{{ route('cek-status') }}">Cek Pesanan</a></li>
                     </ul>
                 </div>
 

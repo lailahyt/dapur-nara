@@ -19,7 +19,33 @@
   --aksen: #A8643A;
   /* tombol, harga, penanda, 10% */
   --redup: #8C7B6B;
-  /* teks pendukung (lihat catatan kontras di bawah) */
+  /* garis input, ikon, hiasan. JANGAN untuk teks (kontras 3,6:1), pakai --teks-lembut */
+
+  /* Token baru Tahap 2 (DESIGN 1.2) */
+  --teks-lembut: #685C53;
+  /* teks pendukung dan label, menggantikan --redup untuk teks (5,7:1 di atas --latar) */
+  --aksen-tua: #8A4F2A;
+  /* teks aksen berukuran kecil, tautan, tombol saat disentuh */
+  --kartu: #FBF7F1;
+  /* kartu form dan tabel */
+  --garis: #D8C9B4;
+  /* garis pemisah dan batas kartu */
+  --fokus: #8A4F2A;
+  /* cincin fokus keyboard */
+
+  /* Warna badge status: latar muda, teks tua, semua di atas 4,5:1 */
+  --badge-netral-bg: #EFE9E1;
+  --badge-netral-teks: #5C4E44;
+  --badge-proses-bg: #F3E1D2;
+  --badge-proses-teks: #7A3E17;
+  --badge-jalan-bg: #DCE6EF;
+  --badge-jalan-teks: #274560;
+  --badge-sukses-bg: #DDEBDD;
+  --badge-sukses-teks: #25502D;
+  --badge-peringatan-bg: #F6E7C1;
+  --badge-peringatan-teks: #6B4A00;
+  --badge-bahaya-bg: #F2D9D5;
+  --badge-bahaya-teks: #7A1F17;
 
   /* Font dengan cadangan jika font Google belum termuat */
   --font-judul: 'Lora', Georgia, serif;
@@ -141,6 +167,28 @@ button:focus-visible {
 
 .btn-pil:active {
   transform: translateY(1px);
+}
+
+/* Tautan kecil di bawah tombol utama ("Tanya via WhatsApp").
+   Teks --aksen-tua (kontras 4,8:1 di atas --permukaan), area sentuh minimal 44 px. */
+.tautan-kecil {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--aksen-tua);
+  text-decoration-color: currentColor;
+}
+
+.tautan-kecil:hover {
+  color: var(--teks);
+}
+
+/* Di kartu paket tautan berada di tengah, di bawah tombol selebar kartu */
+.kartu-paket .tautan-kecil {
+  align-self: center;
+  margin-top: 0.25rem;
 }
 
 
