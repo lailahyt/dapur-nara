@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\KuotaController;
 use App\Http\Controllers\Admin\LoginController;
 use App\Http\Controllers\Admin\PaketController;
 use App\Http\Controllers\Admin\PesananController;
@@ -40,8 +41,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::resource('paket', PaketController::class)->except(['show', 'destroy']);
         Route::patch('paket/{paket}/aktif', [PaketController::class, 'aktif'])->name('paket.aktif');
 
-        // SEMENTARA: kerangka agar menu Kuota tidak mengarah ke halaman yang tidak ada.
-        // Diganti controller kuota di langkah 6.
-        Route::view('kuota', 'admin.sementara', ['judul' => 'Kuota', 'langkah' => 6])->name('kuota.index');
+        // Kuota harian: lihat per bulan (?bulan=YYYY-MM) dan ubah kuota satu tanggal.
+        Route::get('kuota', [KuotaController::class, 'index'])->name('kuota.index');
+        Route::put('kuota', [KuotaController::class, 'update'])->name('kuota.update');
     });
 });

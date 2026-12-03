@@ -575,6 +575,113 @@ body.admin button:focus-visible {
 }
 
 
+/* ---------- 5c. Kuota ---------- */
+.kuota-info {
+  margin-bottom: 1rem;
+}
+
+.kuota-info p {
+  margin: 0;
+}
+
+.kuota-info p + p {
+  margin-top: 0.25rem;
+}
+
+/* Pilih minggu: tombol sebelumnya, rentang tanggal di tengah, tombol berikutnya */
+.rentang-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.rentang-nav-judul {
+  flex: 1;
+  margin: 0;
+  font-family: var(--font-judul);
+  font-size: 1.375rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.rentang-nav .btn-kecil,
+.rentang-nav-kosong {
+  min-width: 7.5rem;
+}
+
+.rentang-nav-pintas {
+  margin: 0 0 0.5rem;
+  text-align: center;
+}
+
+/* Tabel kuota */
+.tabel-kuota {
+  min-width: 600px;
+}
+
+.tabel-kuota tbody th {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tabel-kuota .baris-lewat th,
+.tabel-kuota .baris-lewat td {
+  color: var(--teks-lembut);
+}
+
+/* Hari ini dan baris yang baru disimpan: latar berbeda, selalu disertai teks ("Hari ini", "Tersimpan") */
+.tabel-kuota tbody tr.baris-hari-ini {
+  background: color-mix(in srgb, var(--aksen) 12%, transparent);
+}
+
+.tabel-kuota tbody tr.baris-baru {
+  background: var(--badge-sukses-bg);
+}
+
+/* Baris yang dituju lewat tautan (#tgl-...) diberi bingkai */
+.tabel-kuota tbody tr:target {
+  outline: 2px solid var(--aksen-tua);
+  outline-offset: -2px;
+}
+
+.kuota-form {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.25rem;
+}
+
+.kuota-input {
+  width: 6rem;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  font-family: var(--font-isi);
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--teks);
+  background: var(--kartu);
+  border: 1.5px solid var(--redup);
+  border-radius: 12px;
+}
+
+.kuota-input:focus-visible {
+  outline: 3px solid var(--fokus);
+  outline-offset: 2px;
+  border-color: var(--fokus);
+}
+
+.kuota-input.kolom-salah {
+  border-color: var(--badge-bahaya-teks);
+}
+
+.kuota-tersimpan {
+  color: var(--badge-sukses-teks);
+  font-weight: 600;
+}
+
+
 /* ---------- 6. Gerak ---------- */
 /* Admin lebih tenang dari halaman publik: hanya fade singkat (200 sampai 250 ms) saat
    halaman dibuka dan menu pengguna dibuka, serta garis penanda navigasi bawah (200 ms).

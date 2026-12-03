@@ -93,6 +93,7 @@ return [
         'foto_alt'       => 'Teks alternatif foto',
         'sudah_termasuk' => 'Sudah termasuk',
         'urutan'         => 'Urutan tampil',
+        'bulan'          => 'Bulan',
         'password'       => 'Kata sandi',
     ],
 
