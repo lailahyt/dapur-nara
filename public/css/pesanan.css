@@ -1,12 +1,13 @@
 /* ==========================================================================
    Dapur Nara: halaman pesanan untuk pelanggan setelah memesan
-   (halaman berhasil sekarang, cek status di langkah 10 memakai kelas yang sama).
+   (halaman berhasil, form dan hasil cek status, dan upload bukti DP).
    Dimuat setelah style.css. Komponen bersama (.kartu-garis, .notif, .btn-pil,
    .btn-sekunder, .badge-status) ada di style.css. Teks kecil memakai --teks-lembut.
    ========================================================================== */
 
 /* Atribut hidden harus menang atas display tombol (.btn-sekunder memakai inline-flex) */
-.halaman-berhasil [hidden] {
+.halaman-berhasil [hidden],
+.halaman-status [hidden] {
   display: none !important;
 }
 
@@ -275,5 +276,195 @@
 }
 
 .hasil-aksi .hasil-bantuan {
+  text-align: center;
+}
+
+
+/* ==========================================================================
+   Cek status pesanan dan upload bukti DP (langkah 10)
+   Memakai ulang .hasil-grid, .hasil-kartu, .hasil-daftar, dan komponen bersama di style.css.
+   ========================================================================== */
+
+/* ---------- Judul halaman cek status ---------- */
+.status-judul {
+  max-width: 34rem;
+  margin: 0 auto 1.5rem;
+  text-align: center;
+}
+
+.status-judul-kiri {
+  max-width: none;
+  margin: 0 0 1.5rem;
+  text-align: left;
+}
+
+.status-judul h1 {
+  margin: 0 0 0.375rem;
+  font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);
+}
+
+.status-judul p {
+  margin: 0;
+  color: var(--teks-lembut);
+}
+
+/* ---------- Form kode dan nomor ---------- */
+.status-form-kartu {
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 1.25rem;
+}
+
+.status-tombol {
+  width: 100%;
+  min-height: 48px;
+}
+
+.status-bantuan {
+  max-width: 34rem;
+  margin: 1rem auto 0;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--teks-lembut);
+}
+
+/* ---------- Garis waktu status ---------- */
+.garis-waktu {
+  list-style: none;
+  margin: 0 0 0.75rem;
+  padding: 0;
+}
+
+.garis-langkah {
+  position: relative;
+  display: flex;
+  gap: 0.75rem;
+  padding-bottom: 1.25rem;
+}
+
+.garis-langkah:last-child {
+  padding-bottom: 0;
+}
+
+/* Garis penghubung antar langkah */
+.garis-langkah:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 0.6875rem;
+  top: 1.5rem;
+  bottom: 0;
+  width: 2px;
+  background: var(--garis);
+}
+
+.garis-penanda {
+  flex: none;
+  box-sizing: border-box;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 2px solid var(--redup);
+  border-radius: 50%;
+  background: var(--kartu);
+}
+
+/* Langkah yang sudah lewat: lingkaran terisi dengan tanda centang */
+.garis-sudah .garis-penanda {
+  border-color: var(--badge-sukses-teks);
+  background: var(--badge-sukses-teks);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+  background-size: 80%;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.garis-batal .garis-penanda {
+  border-color: var(--badge-bahaya-teks);
+  background: var(--badge-bahaya-teks);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7L7 17'/%3E%3C/svg%3E");
+  background-size: 80%;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.garis-judul {
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.5rem;
+}
+
+.garis-ket {
+  margin: 0.125rem 0 0;
+  font-size: 0.875rem;
+  color: var(--teks-lembut);
+}
+
+/* Label teks supaya status tidak hanya bergantung pada warna */
+.garis-label {
+  display: inline-block;
+  margin-right: 0.375rem;
+  padding: 0 0.5rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: var(--badge-netral-bg);
+  color: var(--badge-netral-teks);
+}
+
+.garis-sudah .garis-label {
+  background: var(--badge-sukses-bg);
+  color: var(--badge-sukses-teks);
+}
+
+.garis-batal .garis-label {
+  background: var(--badge-bahaya-bg);
+  color: var(--badge-bahaya-teks);
+}
+
+/* ---------- Pembayaran di halaman status ---------- */
+.hasil-kartu .notif {
+  margin-top: 0.75rem;
+}
+
+/* ---------- Upload bukti ---------- */
+.hasil-bukti-ada {
+  margin: 0 0 1rem;
+  font-size: 0.9375rem;
+}
+
+.hasil-bukti-ada .badge-status {
+  margin-right: 0.375rem;
+}
+
+.kolom input[type="file"] {
+  padding: 0.5rem 0.75rem;
+  cursor: pointer;
+}
+
+.bukti-pratinjau {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0 1rem;
+}
+
+.bukti-pratinjau img {
+  flex: none;
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  border: 1px solid var(--garis);
+  border-radius: 12px;
+  background: var(--latar);
+}
+
+.bukti-pratinjau figcaption {
+  min-width: 0;
+  font-size: 0.875rem;
+  color: var(--teks-lembut);
+  overflow-wrap: anywhere;
+}
+
+.halaman-status .hasil-kartu form .hasil-bantuan {
+  margin-top: 0.75rem;
   text-align: center;
 }

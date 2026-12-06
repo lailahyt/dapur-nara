@@ -51,6 +51,16 @@ class Pesanan extends Model
             : $this->items()->sum('jumlah'));
     }
 
+    /**
+     * Bukti DP hanya bisa dikirim selama pesanan masih berjalan dan DP belum diterima.
+     * Setelah admin menandai DP diterima, bukti tidak bisa diganti lagi.
+     */
+    public function bisaUnggahBukti(): bool
+    {
+        return $this->status === StatusPesanan::Dikonfirmasi
+            && $this->status_bayar === StatusBayar::BelumDp;
+    }
+
     /** Sisa yang dibayar saat ambil atau antar (total dikurangi DP). */
     public function sisaPelunasan(): int
     {

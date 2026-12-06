@@ -60,6 +60,15 @@ class AppServiceProvider extends ServiceProvider
         });
 
         // Cek status dan unggah bukti: 10 percobaan per menit per alamat IP (DESIGN 3.9).
-        RateLimiter::for('cek-status', fn (Request $request) => Limit::perMinute(10)->by($request->ip()));
+        // Kalau terlalu sering, kembali ke halaman sebelumnya dengan pesan jelas, bukan halaman error 429.
+        RateLimiter::for('cek-status', function (Request $request) {
+            return Limit::perMinute(10)->by($request->ip())->response(function (Request $request, array $headers) {
+                $detik = (int) ($headers['Retry-After'] ?? 60);
+
+                return back()
+                    ->withInput($request->only('kode', 'no_wa'))
+                    ->withErrors(['umum' => "Terlalu banyak percobaan. Tunggu {$detik} detik lalu coba lagi."]);
+            });
+        });
     }
 }

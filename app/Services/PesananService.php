@@ -12,7 +12,9 @@ use App\Models\Pesanan;
 use App\Support\Katering;
 use App\Support\Pengaturan;
 use Carbon\CarbonImmutable;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 
 /**
  * Semua aturan usaha untuk pesanan ada di sini, bukan di controller:
@@ -26,6 +28,9 @@ use Illuminate\Support\Facades\DB;
  */
 class PesananService
 {
+    /** Bukti transfer disimpan di disk privat (storage/app/private), bukan folder publik. */
+    public const DISK_BUKTI = 'local';
+
     /** Huruf dan angka untuk kode pesanan, tanpa 0, O, 1, dan I yang mudah tertukar. */
     private const HURUF_KODE = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 
@@ -146,6 +151,67 @@ class PesananService
             }
 
             return $pesanan->load('items');
+        });
+    }
+
+    /**
+     * Cari pesanan untuk halaman cek status. Cocok hanya kalau kode DAN nomor WhatsApp sama.
+     * Kode tidak peka huruf besar-kecil dan spasi diabaikan. Nomor boleh diketik dengan format apa pun.
+     *
+     * Hasil null untuk SEMUA kegagalan (kode tidak ada, nomor salah, nomor tidak valid), jadi
+     * penanya tidak bisa tahu mana yang salah. Perbandingan nomor memakai hash_equals, dan
+     * dilakukan juga saat kode tidak ditemukan supaya waktunya tidak membocorkan keberadaan kode.
+     */
+    public function cariUntukCekStatus(string $kode, string $noWa): ?Pesanan
+    {
+        $kode = strtoupper((string) preg_replace('/\s+/', '', $kode));
+        $noWaBaku = Katering::normalisasiWa($noWa);
+
+        $pesanan = $kode === '' ? null : Pesanan::with('items')->where('kode', $kode)->first();
+
+        $pembanding = $pesanan?->no_wa ?? str_repeat('0', 13);
+        $cocok = hash_equals($pembanding, (string) $noWaBaku) && $noWaBaku !== null && $pesanan !== null;
+
+        return $cocok ? $pesanan : null;
+    }
+
+    /**
+     * Simpan bukti transfer DP dari pelanggan. Bukti baru menggantikan yang lama (file lama dihapus).
+     * Nama file diacak oleh Laravel, nama asli dari pelanggan tidak dipakai.
+     *
+     * @throws AturanPesananException kalau DP sudah diterima atau pesanan sudah selesai atau dibatalkan
+     */
+    public function simpanBuktiDp(Pesanan $pesanan, UploadedFile $berkas): Pesanan
+    {
+        return DB::transaction(function () use ($pesanan, $berkas) {
+            $pesanan = $this->kunciPesanan($pesanan);
+
+            if (! $pesanan->bisaUnggahBukti()) {
+                throw new AturanPesananException(
+                    'Bukti hanya bisa dikirim selama DP belum diterima dan pesanan masih berjalan.',
+                    'bukti',
+                );
+            }
+
+            $lama = $pesanan->bukti_dp;
+            $baru = Storage::disk(self::DISK_BUKTI)->putFile('bukti-dp', $berkas);
+
+            if ($baru === false) {
+                throw new AturanPesananException('Bukti gagal disimpan. Coba kirim sekali lagi.', 'bukti');
+            }
+
+            try {
+                $pesanan->update(['bukti_dp' => $baru]);
+            } catch (\Throwable $e) {
+                Storage::disk(self::DISK_BUKTI)->delete($baru);   // jangan tinggalkan file tanpa catatan
+                throw $e;
+            }
+
+            if (filled($lama)) {
+                Storage::disk(self::DISK_BUKTI)->delete($lama);
+            }
+
+            return $pesanan;
         });
     }
 

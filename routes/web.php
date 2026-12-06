@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\LoginController;
 use App\Http\Controllers\Admin\PaketController;
 use App\Http\Controllers\Admin\PesananController;
 use App\Http\Controllers\BerandaController;
+use App\Http\Controllers\CekStatusController;
 use App\Http\Controllers\KuotaBulanController;
 use App\Http\Controllers\PemesananController;
 use Illuminate\Support\Facades\Route;
@@ -20,8 +21,13 @@ Route::post('/pesan', [PemesananController::class, 'store'])->middleware('thrott
 Route::get('/pesanan/{kode}/berhasil', [PemesananController::class, 'berhasil'])
     ->middleware('signed')->name('pesanan.berhasil');
 
-// SEMENTARA: halaman cek status dibuat di langkah 10.
-Route::get('/cek-status', fn() => response('Cek status pesanan dibuat di langkah 10.'))->name('cek-status');
+// Cek status pesanan dan upload bukti DP (DESIGN 2.5 dan 3.9).
+// Pemilik pesanan dibuktikan dengan kode DAN nomor WhatsApp yang cocok. Setelah cocok, id pesanan
+// disimpan di session (30 menit), jadi halaman hasil dan upload tidak menerima id dari browser.
+Route::get('/cek-status', [CekStatusController::class, 'form'])->name('cek-status');
+Route::post('/cek-status', [CekStatusController::class, 'periksa'])->middleware('throttle:cek-status')->name('cek-status.periksa');
+Route::get('/cek-status/hasil', [CekStatusController::class, 'hasil'])->name('cek-status.hasil');
+Route::post('/cek-status/bukti', [CekStatusController::class, 'unggahBukti'])->middleware('throttle:cek-status')->name('cek-status.bukti');
 
 // Data kuota untuk kalender di form pesan (JSON). Hanya data tampilan, server tetap memeriksa saat menyimpan.
 Route::get('/kuota', KuotaBulanController::class)->middleware('throttle:60,1')->name('kuota.bulan');
