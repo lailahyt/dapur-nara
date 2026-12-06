@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Exceptions\AturanPesananException;
 use App\Http\Requests\PesananRequest;
 use App\Models\Paket;
+use App\Models\Pesanan;
 use App\Services\KuotaService;
 use App\Services\PesananService;
 use App\Support\Pengaturan;
@@ -64,5 +65,21 @@ class PemesananController extends Controller
             now()->addHour(),
             ['kode' => $pesanan->kode],
         ));
+    }
+
+    /**
+     * Halaman pesanan berhasil. Hanya bisa dibuka lewat tautan bertanda tangan dari redirect
+     * setelah memesan (middleware "signed", berlaku 1 jam), jadi kode saja tidak cukup untuk
+     * melihat data pemesan. Setelah itu pelanggan memakai halaman cek status.
+     */
+    public function berhasil(string $kode): View
+    {
+        $pesanan = Pesanan::with('items')->where('kode', $kode)->firstOrFail();
+
+        return view('pesan.berhasil', [
+            'pesanan' => $pesanan,
+            'rekening' => Pengaturan::get('rekening', []),
+            'dpPersen' => (int) Pengaturan::get('dp_persen', 50),
+        ]);
     }
 }

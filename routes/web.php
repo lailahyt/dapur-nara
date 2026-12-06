@@ -16,9 +16,8 @@ Route::get('/', BerandaController::class)->name('beranda');
 Route::get('/pesan', [PemesananController::class, 'create'])->name('pesan');
 Route::post('/pesan', [PemesananController::class, 'store'])->middleware('throttle:pesan')->name('pesan.simpan');
 
-// SEMENTARA: halaman berhasil lengkap (kode, rekening, tombol WhatsApp) dibuat di langkah 9.
-// Rute ini sudah memakai tautan bertanda tangan seperti rencana akhirnya.
-Route::get('/pesanan/{kode}/berhasil', fn (string $kode) => response("Pesanan {$kode} tersimpan. Halaman lengkapnya dibuat di langkah 9."))
+// Halaman berhasil: hanya lewat tautan bertanda tangan (berlaku 1 jam) dari redirect setelah memesan.
+Route::get('/pesanan/{kode}/berhasil', [PemesananController::class, 'berhasil'])
     ->middleware('signed')->name('pesanan.berhasil');
 
 // SEMENTARA: halaman cek status dibuat di langkah 10.
