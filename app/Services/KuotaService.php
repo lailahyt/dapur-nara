@@ -23,8 +23,8 @@ use Illuminate\Support\Facades\DB;
  * cast "date" bisa menyimpan "Y-m-d 00:00:00" di SQLite (dipakai tes), sehingga
  * kolom unik `tanggal` bisa terisi dua kali untuk tanggal yang sama.
  *
- * Di langkah 7 kelas ini ditambah dengan pemeriksaan kuota saat pesanan disimpan
- * dan data untuk kalender pelanggan.
+ * Kelas ini dipakai admin (halaman Kuota), PesananService (memeriksa kuota saat pesanan
+ * disimpan), dan endpoint JSON untuk kalender pelanggan.
  */
 class KuotaService
 {
@@ -101,16 +101,7 @@ class KuotaService
     public function ubah(string $tanggal, int $kuota): void
     {
         DB::transaction(function () use ($tanggal, $kuota) {
-            $sekarang = now();
-
-            // Pastikan barisnya ada (tidak error kalau sudah ada), lalu kunci
-            DB::table('kuota_harian')->insertOrIgnore([
-                'tanggal' => $tanggal,
-                'kuota' => $this->kuotaBawaan(),
-                'created_at' => $sekarang,
-                'updated_at' => $sekarang,
-            ]);
-            DB::table('kuota_harian')->where('tanggal', $tanggal)->lockForUpdate()->first();
+            $this->kunci($tanggal);
 
             $terpakai = $this->terpakaiPada($tanggal);
 
@@ -126,8 +117,75 @@ class KuotaService
 
             DB::table('kuota_harian')
                 ->where('tanggal', $tanggal)
-                ->update(['kuota' => $kuota, 'updated_at' => $sekarang]);
+                ->update(['kuota' => $kuota, 'updated_at' => now()]);
         });
+    }
+
+    /**
+     * Pastikan baris kuota untuk satu tanggal ada, lalu kunci (lockForUpdate) dan kembalikan kuotanya.
+     *
+     * HARUS dipanggil di dalam DB::transaction. Kunci baru dilepas saat transaksi selesai, jadi dua
+     * proses yang menyentuh tanggal yang sama berjalan bergantian: yang kedua menunggu sampai yang
+     * pertama selesai, lalu menghitung kuota terpakai dengan pesanan pertama sudah ikut terhitung.
+     * Dipakai oleh ubah() dan PesananService::buat().
+     */
+    public function kunci(string $tanggal): int
+    {
+        $sekarang = now();
+
+        // Pastikan barisnya ada (tidak error kalau sudah ada)
+        DB::table('kuota_harian')->insertOrIgnore([
+            'tanggal' => $tanggal,
+            'kuota' => $this->kuotaBawaan(),
+            'created_at' => $sekarang,
+            'updated_at' => $sekarang,
+        ]);
+
+        $baris = DB::table('kuota_harian')->where('tanggal', $tanggal)->lockForUpdate()->first();
+
+        return (int) $baris->kuota;
+    }
+
+    /**
+     * Tanggal paling awal yang boleh dipilih pelanggan: hari ini ditambah batas H-.
+     * Tanggal sebelum ini "tertutup" (tidak bisa dipesan lagi).
+     */
+    public function tanggalPalingAwal(): CarbonImmutable
+    {
+        return now()->startOfDay()->addDays((int) Pengaturan::get('batas_hari', 2))->toImmutable();
+    }
+
+    /**
+     * Data kuota satu bulan untuk kalender pelanggan (GET /kuota?bulan=YYYY-MM).
+     * Kunci berupa tanggal "Y-m-d". Status: tersedia, hampir_penuh, penuh, atau tertutup
+     * (sudah lewat batas H-). Tanggal yang ditutup admin (kuota 0) berstatus "penuh".
+     *
+     * @return array<string, array{kuota: int, terpakai: int, sisa: int, status: string}>
+     */
+    public function bulan(CarbonInterface $bulan): array
+    {
+        $awal = $bulan->toImmutable()->startOfMonth();
+        $palingAwal = $this->tanggalPalingAwal();
+
+        $hasil = [];
+        foreach ($this->rentang($awal, $awal->daysInMonth) as $hari) {
+            $hasil[$hari['tanggal']->toDateString()] = [
+                'kuota' => $hari['kuota'],
+                'terpakai' => $hari['terpakai'],
+                'sisa' => $hari['sisa'],
+                'status' => $hari['tanggal'] < $palingAwal ? 'tertutup' : $hari['status'],
+            ];
+        }
+
+        return $hasil;
+    }
+
+    /** Sisa kuota satu tanggal ("Y-m-d"), tidak pernah negatif. Hanya untuk dibaca (tidak mengunci). */
+    public function sisaPada(string $tanggal): int
+    {
+        $kuota = DB::table('kuota_harian')->where('tanggal', $tanggal)->value('kuota');
+
+        return max(0, (int) ($kuota ?? $this->kuotaBawaan()) - $this->terpakaiPada($tanggal));
     }
 
     /** Jumlah box terpakai di satu tanggal ("Y-m-d"). */

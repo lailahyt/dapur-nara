@@ -86,4 +86,29 @@ class Katering
 
         return '+62 ' . substr($lokal, 0, 3) . '-' . substr($lokal, 3, 4) . '-' . substr($lokal, 7);
     }
+
+    /**
+     * Ubah nomor WhatsApp yang diketik pelanggan menjadi bentuk baku "628...".
+     * Menerima 0812-3456-7890, 62 812 3456 7890, atau +62 812 3456 7890.
+     * Mengembalikan null kalau bukan nomor seluler Indonesia yang masuk akal
+     * (ada huruf, bukan awalan 08 atau 628, atau terlalu pendek atau panjang).
+     */
+    public static function normalisasiWa(string $nomor): ?string
+    {
+        $nomor = trim($nomor);
+
+        // Hanya angka dan tanda pemisah yang lazim. "+" hanya boleh di depan.
+        if (! preg_match('/^\+?[\d\s\-().]+$/', $nomor)) {
+            return null;
+        }
+
+        $angka = preg_replace('/\D+/', '', $nomor);
+
+        if (str_starts_with($angka, '0')) {
+            $angka = '62' . substr($angka, 1);
+        }
+
+        // 628 + 8 sampai 11 angka (total 11 sampai 14 angka)
+        return preg_match('/^628\d{8,11}$/', $angka) ? $angka : null;
+    }
 }
