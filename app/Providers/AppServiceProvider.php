@@ -47,7 +47,17 @@ class AppServiceProvider extends ServiceProvider
         });
 
         // Kirim pesanan: 10 percobaan per menit per alamat IP.
-        RateLimiter::for('pesan', fn (Request $request) => Limit::perMinute(10)->by($request->ip()));
+        // Kalau terlalu sering, pelanggan kembali ke form (isian tetap terisi) dengan pesan jelas,
+        // bukan halaman error 429.
+        RateLimiter::for('pesan', function (Request $request) {
+            return Limit::perMinute(10)->by($request->ip())->response(function (Request $request, array $headers) {
+                $detik = (int) ($headers['Retry-After'] ?? 60);
+
+                return back()
+                    ->withInput()
+                    ->withErrors(['umum' => "Terlalu banyak percobaan. Tunggu {$detik} detik lalu kirim lagi."]);
+            });
+        });
 
         // Cek status dan unggah bukti: 10 percobaan per menit per alamat IP (DESIGN 3.9).
         RateLimiter::for('cek-status', fn (Request $request) => Limit::perMinute(10)->by($request->ip()));

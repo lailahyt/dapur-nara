@@ -57,8 +57,7 @@ class PesananService
             throw new AturanPesananException('Nomor WhatsApp tidak valid. Contoh: 0812 3456 7890.', 'no_wa');
         }
 
-        $tanggal = $this->bacaTanggal($data['tanggal_ambil'] ?? null);
-        $this->periksaTanggal($tanggal);
+        $tanggal = $this->periksaTanggalAmbil($data['tanggal_ambil'] ?? null);
 
         $jam = (string) ($data['jam'] ?? '');
         if (! in_array($jam, Pengaturan::get('jam', []), true)) {
@@ -75,13 +74,7 @@ class PesananService
         $jumlahPerPaket = $this->gabungkanItem($data['items'] ?? []);
         $totalBox = array_sum($jumlahPerPaket);
 
-        $minimal = (int) Pengaturan::get('minimal_box', 20);
-        if ($totalBox < $minimal) {
-            throw new AturanPesananException(
-                "Minimal pesanan {$minimal} box. Pesananmu baru {$totalBox} box.",
-                'items',
-            );
-        }
+        $this->periksaMinimal($totalBox);
 
         return DB::transaction(function () use ($data, $noWa, $tanggal, $jam, $metode, $area, $alamat, $jumlahPerPaket, $totalBox) {
             $tanggalTeks = $tanggal->toDateString();
@@ -273,9 +266,15 @@ class PesananService
         throw new AturanPesananException('Pilih tanggal ambil atau antar.', 'tanggal_ambil');
     }
 
-    /** @throws AturanPesananException kalau tanggal kurang dari batas H- */
-    private function periksaTanggal(CarbonImmutable $tanggal): void
+    /**
+     * Baca tanggal ambil ("Y-m-d") dan pastikan tidak kurang dari batas H-.
+     * Dipakai juga oleh PesananRequest supaya pesan errornya sama persis.
+     *
+     * @throws AturanPesananException
+     */
+    public function periksaTanggalAmbil(mixed $nilai): CarbonImmutable
     {
+        $tanggal = $this->bacaTanggal($nilai);
         $palingAwal = $this->kuota->tanggalPalingAwal();
 
         if ($tanggal < $palingAwal) {
@@ -285,6 +284,25 @@ class PesananService
             throw new AturanPesananException(
                 "Pesanan paling lambat H-{$batas}. Pilih tanggal {$teks} atau setelahnya.",
                 'tanggal_ambil',
+            );
+        }
+
+        return $tanggal;
+    }
+
+    /**
+     * Total semua paket dalam satu pesanan tidak boleh kurang dari minimal.
+     *
+     * @throws AturanPesananException
+     */
+    public function periksaMinimal(int $totalBox): void
+    {
+        $minimal = (int) Pengaturan::get('minimal_box', 20);
+
+        if ($totalBox < $minimal) {
+            throw new AturanPesananException(
+                "Minimal pesanan {$minimal} box. Pesananmu baru {$totalBox} box.",
+                'items',
             );
         }
     }

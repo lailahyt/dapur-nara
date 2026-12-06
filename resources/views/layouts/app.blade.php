@@ -75,7 +75,7 @@
 
 {{-- Scrollspy hanya dipasang di beranda: halaman lain tidak punya bagian #paket, #faq, dst.
      Tautan menu memakai route('beranda') supaya tetap benar dari halaman mana pun. --}}
-<body @if (request()->routeIs('beranda')) data-bs-spy="scroll" data-bs-target="#menuUtama" data-bs-root-margin="-20% 0px -70% 0px" @endif tabindex="0">
+<body class="@yield('kelas_body')" @if (request()->routeIs('beranda')) data-bs-spy="scroll" data-bs-target="#menuUtama" data-bs-root-margin="-20% 0px -70% 0px" @endif tabindex="0">
 
     {{-- ============ NAVIGASI (F14) ============ --}}
     <nav class="navbar navbar-expand-lg fixed-top nav-utama" aria-label="Menu utama">

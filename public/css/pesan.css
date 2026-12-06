@@ -1,0 +1,751 @@
+/* ==========================================================================
+   Dapur Nara: halaman form pesan (/pesan)
+   Dimuat setelah style.css, hanya di halaman ini. Memakai token yang sama
+   (--kartu, --garis, --aksen, ...). Komponen bersama (.kartu-garis, .kolom,
+   .notif, .btn-pil, .badge-status) ada di style.css bagian 10c.
+   Teks kecil memakai --teks-lembut, bukan --redup (kontras).
+   ========================================================================== */
+
+/* Atribut hidden harus selalu menang atas display lain (misalnya .kolom-error yang flex) */
+.form-pesan [hidden] {
+  display: none !important;
+}
+
+/* ---------- Halaman dan susunan ---------- */
+.bagian-pesan {
+  padding: 1.5rem 0 3rem;
+}
+
+.judul-halaman {
+  margin-bottom: 1.5rem;
+}
+
+.judul-halaman h1 {
+  margin-bottom: 0.5rem;
+  font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+}
+
+.judul-halaman p {
+  max-width: 40rem;
+  margin: 0;
+  color: var(--teks-lembut);
+}
+
+/* HP: satu kolom, ringkasan di bawah form. Laptop: form di kiri, ringkasan menempel di kanan */
+.form-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.form-kolom {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+@media (min-width: 992px) {
+  .bagian-pesan {
+    padding: 2.5rem 0 5rem;
+  }
+
+  .form-grid {
+    grid-template-columns: minmax(0, 1fr) 22rem;
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .ringkasan-kartu {
+    position: sticky;
+    top: calc(var(--tinggi-nav) + 1rem);
+  }
+}
+
+/* Bagian bernomor */
+.bagian-form {
+  padding: 1rem 0.75rem;
+}
+
+@media (min-width: 576px) {
+  .bagian-form {
+    padding: 1.25rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .bagian-form {
+    padding: 1.5rem;
+  }
+}
+
+.bagian-form:focus-visible {
+  outline: 3px solid var(--fokus);
+  outline-offset: 3px;
+}
+
+.judul-form {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0 1rem;
+  font-size: 1.375rem;
+}
+
+.nomor-bagian {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--aksen);
+  color: #fff;
+  font-family: var(--font-isi);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.judul-opsional {
+  font-family: var(--font-isi);
+  font-size: 0.9375rem;
+  font-weight: 400;
+  color: var(--teks-lembut);
+}
+
+/* Ringkasan error di atas form */
+.ringkasan-error {
+  margin: 0.25rem 0 0;
+  padding-left: 1.125rem;
+}
+
+.ringkasan-error a {
+  color: inherit;
+}
+
+.form-pesan .kolom:last-child {
+  margin-bottom: 0;
+}
+
+/* Kolom yang salah: garis bahaya. Select dan textarea ikut aturan .kolom di style.css */
+.kolom select.kolom-salah,
+.kolom textarea.kolom-salah,
+.kolom input.kolom-salah {
+  border-color: var(--badge-bahaya-teks);
+}
+
+/* ---------- 1. Paket dan stepper ---------- */
+.paket-daftar {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.paket-baris {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    "foto info"
+    "stepper stepper";
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  padding: 0.75rem;
+  background: var(--latar);
+  border: 1px solid var(--garis);
+  border-radius: 12px;
+}
+
+.paket-foto {
+  grid-area: foto;
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+/* Tanpa foto: info memakai seluruh baris */
+.paket-baris > .paket-info:first-child {
+  grid-column: 1 / -1;
+}
+
+.paket-info {
+  grid-area: info;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.paket-nama {
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--teks);
+}
+
+.paket-harga {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--aksen-tua);
+}
+
+.paket-isi {
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--teks-lembut);
+}
+
+.stepper {
+  grid-area: stepper;
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 0.25rem;
+}
+
+.stepper-tombol {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1.5px solid var(--aksen-tua);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--aksen-tua);
+  font-family: var(--font-isi);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.stepper-tombol:hover {
+  background: color-mix(in srgb, var(--aksen-tua) 10%, transparent);
+}
+
+.stepper-tombol:active {
+  transform: scale(0.94);
+}
+
+.stepper-tombol:focus-visible {
+  outline: 3px solid var(--fokus);
+  outline-offset: 2px;
+}
+
+.stepper input {
+  width: 4.25rem;
+  min-height: 48px;
+  padding: 0.25rem;
+  border: 1.5px solid var(--redup);
+  border-radius: 12px;
+  background: var(--kartu);
+  color: var(--teks);
+  font-family: var(--font-isi);
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: center;
+  -moz-appearance: textfield;
+  appearance: textfield;
+  font-variant-numeric: tabular-nums;
+}
+
+.stepper input::-webkit-outer-spin-button,
+.stepper input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.stepper input:focus-visible {
+  outline: 3px solid var(--fokus);
+  outline-offset: 2px;
+  border-color: var(--fokus);
+}
+
+.stepper input[aria-invalid="true"] {
+  border-color: var(--badge-bahaya-teks);
+}
+
+@media (min-width: 576px) {
+  .paket-baris {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "foto info stepper";
+  }
+
+  .paket-baris > .paket-info:first-child {
+    grid-column: 1 / 3;
+  }
+
+  .stepper {
+    justify-self: end;
+  }
+}
+
+/* ---------- 2. Kalender ---------- */
+.kal {
+  margin-bottom: 0.75rem;
+}
+
+.kal-kepala {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.kal-judul {
+  margin: 0;
+  font-family: var(--font-isi);
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.kal-nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1.5px solid var(--aksen-tua);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--aksen-tua);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.kal-nav:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--aksen-tua) 10%, transparent);
+}
+
+.kal-nav:focus-visible {
+  outline: 3px solid var(--fokus);
+  outline-offset: 2px;
+}
+
+.kal-nav:disabled {
+  border-color: var(--garis);
+  color: var(--teks-lembut);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.kal-nama-hari,
+.kal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.kal-nama-hari {
+  margin-bottom: 0.25rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  text-align: center;
+  color: var(--teks-lembut);
+}
+
+/* Jarak antar sel dibuat kecil agar sel di HP 360 px tetap selebar sekitar 44 px */
+.kal-grid {
+  gap: 2px;
+}
+
+.kal-hari {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0.125rem;
+  border: 1.5px solid transparent;
+  border-radius: 10px;
+  background: var(--latar);
+  color: var(--teks);
+  font-family: var(--font-isi);
+  line-height: 1.15;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.kal-hari:hover:not([aria-disabled="true"]):not(.kal-dipilih) {
+  border-color: var(--aksen-tua);
+}
+
+.kal-hari:focus-visible {
+  outline: 3px solid var(--fokus);
+  outline-offset: 2px;
+  position: relative;
+  z-index: 1;
+}
+
+.kal-angka {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.kal-ket {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--teks-lembut);
+}
+
+.kal-kosong {
+  min-height: 52px;
+}
+
+/* Hampir penuh: latar peringatan dan tanda "!" (bukan hanya warna) */
+.kal-hampir-penuh {
+  background: var(--badge-peringatan-bg);
+}
+
+.kal-hampir-penuh .kal-ket {
+  color: var(--badge-peringatan-teks);
+}
+
+.kal-tanda {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+}
+
+.kal-tanda,
+.kal-tanda-contoh {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 0.875rem;
+  height: 0.875rem;
+  border-radius: 50%;
+  background: var(--badge-peringatan-teks);
+  color: var(--badge-peringatan-bg);
+  font-size: 0.625rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.kal-tanda-contoh {
+  vertical-align: middle;
+}
+
+/* Penuh: angka dicoret dan ada teks "Penuh". Terlalu dekat: abu-abu tanpa keterangan. */
+.kal-penuh,
+.kal-tertutup {
+  background: transparent;
+  color: var(--teks-lembut);
+  cursor: not-allowed;
+}
+
+.kal-penuh .kal-angka {
+  text-decoration: line-through;
+}
+
+.kal-tertutup .kal-angka {
+  font-weight: 400;
+  opacity: 0.7;
+}
+
+.kal-dipilih,
+.kal-dipilih .kal-ket {
+  background: var(--aksen);
+  color: #fff;
+}
+
+.kal-dipilih .kal-tanda {
+  background: #fff;
+  color: var(--aksen-tua);
+}
+
+.kal-status {
+  min-height: 1.5rem;
+  margin: 0.5rem 0 0;
+  font-size: 0.875rem;
+  color: var(--teks-lembut);
+}
+
+.kal-status button {
+  padding: 0.25rem 0.5rem;
+  border: 0;
+  background: none;
+  color: var(--aksen-tua);
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+  min-height: 44px;
+}
+
+.kal-keterangan {
+  margin-top: 0;
+}
+
+.tanggal-terpilih {
+  margin: 0.75rem 0 0;
+  font-weight: 600;
+}
+
+/* Peringatan kuota dan error tanggal memakai gaya .kolom-error dari style.css */
+[data-peringatan-kuota]:not([hidden]) {
+  color: var(--badge-peringatan-teks);
+}
+
+/* Jam: pilihan berbentuk pil, dari radio bawaan agar bisa dipakai keyboard */
+.jam-wadah {
+  min-width: 0;
+  margin: 1rem 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.jam-wadah legend {
+  float: none;
+  width: auto;
+  margin: 0 0 0.5rem;
+  padding: 0;
+  font-family: var(--font-isi);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.jam-daftar,
+.metode-daftar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.jam-pilihan input,
+.metode-pilihan input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.jam-pilihan,
+.metode-pilihan {
+  position: relative;
+}
+
+.jam-pilihan label,
+.metode-pilihan label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 4.5rem;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border: 1.5px solid var(--redup);
+  border-radius: 50rem;
+  background: var(--kartu);
+  color: var(--teks);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.jam-pilihan label:hover,
+.metode-pilihan label:hover {
+  border-color: var(--aksen-tua);
+}
+
+.jam-pilihan input:checked + label,
+.metode-pilihan input:checked + label {
+  border-color: var(--aksen);
+  background: var(--aksen);
+  color: #fff;
+}
+
+.jam-pilihan input:focus-visible + label,
+.metode-pilihan input:focus-visible + label {
+  outline: 3px solid var(--fokus);
+  outline-offset: 2px;
+}
+
+/* ---------- 3. Pengambilan ---------- */
+.metode-daftar {
+  min-width: 0;
+  margin: 0 0 1rem;
+  padding: 0;
+  border: 0;
+}
+
+.metode-pilihan label {
+  justify-content: flex-start;
+  gap: 0.375rem;
+  padding-inline: 1.25rem;
+}
+
+.metode-kecil {
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+
+.panel-metode {
+  padding: 1rem;
+  background: var(--latar);
+  border: 1px solid var(--garis);
+  border-radius: 12px;
+}
+
+.panel-metode .kolom:last-child,
+.panel-metode p:last-child {
+  margin-bottom: 0;
+}
+
+/* Hanya satu panel yang tampil. Tanpa JavaScript (tanpa class "js") keduanya tampil. */
+.js .form-pesan[data-metode="ambil"] .panel-antar,
+.js .form-pesan[data-metode="antar"] .panel-ambil {
+  display: none;
+}
+
+/* ---------- Ringkasan ---------- */
+.ringkasan-kartu h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.375rem;
+}
+
+.ringkasan-kosong {
+  margin: 0 0 0.75rem;
+  font-size: 0.9375rem;
+  color: var(--teks-lembut);
+}
+
+.ringkasan-daftar {
+  margin: 0 0 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.ringkasan-daftar li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.375rem 0;
+  border-bottom: 1px solid var(--garis);
+  font-size: 0.9375rem;
+}
+
+.ringkasan-daftar li span:last-child {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.ringkasan-angka {
+  margin: 0;
+}
+
+.ringkasan-angka > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.25rem 0;
+}
+
+.ringkasan-angka dt {
+  font-weight: 400;
+  color: var(--teks-lembut);
+}
+
+.ringkasan-angka dd {
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.ringkasan-total dt {
+  font-weight: 600;
+  color: var(--teks);
+}
+
+.ringkasan-total dd {
+  font-size: 1.375rem;
+  color: var(--aksen-tua);
+}
+
+.ringkasan-minimal {
+  margin: 0.5rem 0 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--teks-lembut);
+}
+
+.ringkasan-minimal.kurang {
+  color: var(--badge-peringatan-teks);
+}
+
+.tombol-kirim {
+  min-height: 48px;
+}
+
+.tombol-kirim-kartu {
+  width: 100%;
+  margin-bottom: 0.5rem;
+}
+
+.tombol-kirim[disabled] {
+  cursor: wait;
+  filter: brightness(0.85);
+}
+
+/* ---------- Bilah bawah (HP dan tablet) ---------- */
+.bilah-bawah {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1020;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.625rem 1rem calc(0.625rem + env(safe-area-inset-bottom, 0px));
+  background: var(--kartu);
+  border-top: 1px solid var(--garis);
+  box-shadow: 0 -4px 16px color-mix(in srgb, var(--teks) 10%, transparent);
+}
+
+.bilah-angka {
+  display: grid;
+  line-height: 1.25;
+}
+
+.bilah-label,
+.bilah-dp {
+  font-size: 0.8125rem;
+  color: var(--teks-lembut);
+}
+
+.bilah-angka strong {
+  font-size: 1.125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Di bawah 992 px: bilah bawah dipakai, tombol di kartu ringkasan disembunyikan.
+   Tombol WhatsApp melayang disembunyikan karena akan menutupi bilah. */
+@media (max-width: 991.98px) {
+  .tombol-kirim-kartu {
+    display: none;
+  }
+
+  .halaman-pesan .wa-melayang {
+    display: none;
+  }
+
+  .halaman-pesan .footer-situs {
+    padding-bottom: 6rem;
+  }
+}
+
+@media (min-width: 992px) {
+  .bilah-bawah {
+    display: none;
+  }
+}
+
+/* Gerak: hanya transform dan warna latar, dan dimatikan oleh style.css untuk
+   pengguna yang memilih mengurangi gerak (transition: none !important). */
