@@ -14,4 +14,37 @@
   }
 
   fokusKeError();
+
+  /* ------------------------------------------------------------------
+     Dialog Batalkan Pesanan: kalau server menolak (alasan kosong), halaman
+     dimuat ulang dengan atribut data-buka-modal supaya dialog terbuka lagi
+     beserta pesan errornya. Saat terbuka, fokus ke isian alasan.
+     ------------------------------------------------------------------ */
+  document.querySelectorAll('.modal').forEach(function (modal) {
+    modal.addEventListener('shown.bs.modal', function () {
+      var isian = modal.querySelector('textarea, input:not([type="hidden"])');
+      if (isian) isian.focus();
+    });
+
+    if (modal.hasAttribute('data-buka-modal') && window.bootstrap) {
+      window.bootstrap.Modal.getOrCreateInstance(modal).show();
+    }
+  });
+
+  /* ------------------------------------------------------------------
+     Isian tanggal: di sebagian browser HP, mengetuk ikon kalender tidak
+     membuka pemilih tanggal. Ketukan di mana pun pada isian dibuat membuka
+     pemilih lewat showPicker() (aman: dibungkus try, dan hanya dipanggil
+     karena ketukan pengguna). Kalau browser tidak mendukung, perilaku bawaan tetap jalan.
+     ------------------------------------------------------------------ */
+  document.querySelectorAll('input[type="date"]').forEach(function (isian) {
+    isian.addEventListener('click', function () {
+      if (typeof isian.showPicker !== 'function') return;
+      try {
+        isian.showPicker();
+      } catch (e) {
+        /* Sudah terbuka, atau browser menolak: biarkan perilaku bawaan */
+      }
+    });
+  });
 })();

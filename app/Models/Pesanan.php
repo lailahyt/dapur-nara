@@ -61,6 +61,15 @@ class Pesanan extends Model
             && $this->status_bayar === StatusBayar::BelumDp;
     }
 
+    /** Masih menunggu DP padahal batas waktunya sudah lewat (admin yang memutuskan membatalkan atau menunggu). */
+    public function lewatBatasDp(): bool
+    {
+        return $this->status === StatusPesanan::Dikonfirmasi
+            && $this->status_bayar === StatusBayar::BelumDp
+            && $this->batas_dp !== null
+            && $this->batas_dp->isPast();
+    }
+
     /** Sisa yang dibayar saat ambil atau antar (total dikurangi DP). */
     public function sisaPelunasan(): int
     {

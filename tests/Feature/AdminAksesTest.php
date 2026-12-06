@@ -13,8 +13,13 @@ class AdminAksesTest extends TestCase
     public function test_semua_halaman_admin_mengalihkan_tamu_ke_login(): void
     {
         // Daftar ini ditambah setiap ada rute admin baru (bukti DP di langkah 11, dan seterusnya)
-        foreach (['/admin', '/admin/pesanan', '/admin/paket', '/admin/paket/create', '/admin/paket/1/edit', '/admin/kuota'] as $alamat) {
+        foreach (['/admin', '/admin/pesanan', '/admin/pesanan/1', '/admin/pesanan/1/bukti', '/admin/paket', '/admin/paket/create', '/admin/paket/1/edit', '/admin/kuota'] as $alamat) {
             $this->get($alamat)->assertRedirect(route('admin.login'));
+        }
+
+        // Aksi ubah (PATCH) juga tidak bisa dipakai tanpa login
+        foreach (['status-bayar', 'selesai', 'batalkan'] as $aksi) {
+            $this->patch("/admin/pesanan/1/{$aksi}")->assertRedirect(route('admin.login'));
         }
     }
 

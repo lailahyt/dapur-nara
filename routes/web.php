@@ -51,7 +51,15 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/', fn() => redirect()->route('admin.pesanan.index'))->name('beranda');
         Route::post('logout', [LoginController::class, 'destroy'])->name('logout');
 
+        // Pesanan: daftar, detail, aksi status, dan bukti DP (disimpan di disk privat, hanya dibuka lewat rute ini).
         Route::get('pesanan', [PesananController::class, 'index'])->name('pesanan.index');
+        Route::prefix('pesanan/{pesanan}')->where(['pesanan' => '[0-9]+'])->name('pesanan.')->group(function () {
+            Route::get('/', [PesananController::class, 'show'])->name('show');
+            Route::patch('status-bayar', [PesananController::class, 'statusBayar'])->name('status-bayar');
+            Route::patch('selesai', [PesananController::class, 'selesai'])->name('selesai');
+            Route::patch('batalkan', [PesananController::class, 'batalkan'])->name('batalkan');
+            Route::get('bukti', [PesananController::class, 'bukti'])->name('bukti');
+        });
 
         // Kelola paket: daftar, tambah, ubah. Paket tidak dihapus, hanya dinonaktifkan
         // (item pesanan lama tetap menunjuk ke paketnya).
