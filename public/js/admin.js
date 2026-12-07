@@ -21,6 +21,9 @@
      beserta pesan errornya. Saat terbuka, fokus ke isian alasan.
      ------------------------------------------------------------------ */
   document.querySelectorAll('.modal').forEach(function (modal) {
+    /* Pindahkan dialog ke <body>. Di dalam .admin-isi (yang beranimasi) dialog terjebak di
+       lapisan sendiri dan tertutup lapisan gelap Bootstrap, sehingga tombolnya tidak bisa diklik. */
+    document.body.appendChild(modal);
     modal.addEventListener('shown.bs.modal', function () {
       var isian = modal.querySelector('textarea, input:not([type="hidden"])');
       if (isian) isian.focus();

@@ -491,7 +491,7 @@ body.admin button:focus-visible {
   background: color-mix(in srgb, var(--permukaan) 30%, transparent);
 }
 
-.tabel tbody tr + tr td {
+.tabel tbody tr+tr td {
   border-top: 1px solid var(--garis);
 }
 
@@ -584,7 +584,7 @@ body.admin button:focus-visible {
   margin: 0;
 }
 
-.kuota-info p + p {
+.kuota-info p+p {
   margin-top: 0.25rem;
 }
 
@@ -812,8 +812,9 @@ body.admin button:focus-visible {
   justify-content: center;
 }
 
-.daftar-halaman nav > div:first-child {
-  display: none; /* teks "Showing ..." bawaan Laravel; kita punya keterangan sendiri */
+.daftar-halaman nav>div:first-child {
+  display: none;
+  /* teks "Showing ..." bawaan Laravel; kita punya keterangan sendiri */
 }
 
 /* Detail */
@@ -866,7 +867,7 @@ body.admin button:focus-visible {
   margin: 0;
 }
 
-.detail-dl > div {
+.detail-dl>div {
   display: grid;
   grid-template-columns: 7.5rem minmax(0, 1fr);
   gap: 0.5rem;
@@ -874,7 +875,7 @@ body.admin button:focus-visible {
   border-top: 1px solid var(--garis);
 }
 
-.detail-dl > div:first-child {
+.detail-dl>div:first-child {
   border-top: 0;
 }
 
@@ -1016,6 +1017,25 @@ body.admin button:focus-visible {
   gap: 0.5rem;
 }
 
+/* Isian tanggal bawaan browser: warna biru sistem diganti warna aksen.
+   Kotak pemilih (popup) digambar browser sendiri, jadi hanya sebagian yang bisa diwarnai (accent-color). */
+input[type="date"] {
+  accent-color: var(--aksen-tua);
+  color-scheme: light;
+}
+
+input[type="date"]::-webkit-datetime-edit-day-field:focus,
+input[type="date"]::-webkit-datetime-edit-month-field:focus,
+input[type="date"]::-webkit-datetime-edit-year-field:focus {
+  background: var(--aksen-tua);
+  color: #fff;
+  outline: none;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .modal.fade {
     transition: none;
@@ -1049,7 +1069,9 @@ body.admin button:focus-visible {
 
 .admin-isi,
 .login-kartu {
-  animation: admin-fade 0.22s ease-out both;
+  /* backwards, bukan both: setelah fade selesai elemen tidak lagi membuat lapisan tumpuk sendiri,
+     jadi dialog dan lapisan gelapnya tidak saling menutupi */
+  animation: admin-fade 0.22s ease-out backwards;
 }
 
 .admin-menu-pengguna.show {
